@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "study_id": "has_100basin_panel_v1",
+  "status": "user_confirmed_validation_NSE_and_real_checkpoint_full_validation_eligibility_runtime_integration_pending",
+  "training_launch_ready": false,
+  "selection_data_split": "validation",
+  "metric": "NSE",
+  "direction": "maximize",
+  "single_basin": {
+    "selection_unit": "candidate_and_saved_checkpoint",
+    "score": "own_basin_validation_NSE"
+  },
+  "regional": {
+    "selection_unit": "shared_model_configuration_and_saved_checkpoint",
+    "basin_panel": "all_100_target_basins",
+    "score": "arithmetic_mean_of_per_basin_validation_NSE",
+    "basin_weighting": "equal",
+    "use_one_shared_selected_checkpoint_for_all_targets": true,
+    "allow_per_target_checkpoint_selection": false
+  },
+  "candidate_eligibility": {
+    "status": "user_confirmed",
+    "applies_to_all_compared_methods_and_experience_levels": true,
+    "require_actual_training_and_saved_loadable_checkpoint": true,
+    "require_normal_inference_and_finite_predictions_on_required_samples": true,
+    "require_finite_validation_NSE": true,
+    "allow_negative_but_finite_validation_NSE": true,
+    "require_complete_declared_validation_period": true,
+    "validation_period_reference": "data_policy.json#periods.validation",
+    "require_same_effective_dates_and_missing_data_rules": true,
+    "regional_required_basin_panel": "all_100_target_basins",
+    "allow_omitting_low_scoring_or_invalid_dates_or_basins": false,
+    "require_score_bound_to_exact_saved_checkpoint": true,
+    "require_checkpoint_saved_and_full_validation_completed_within_budget": true,
+    "count_eligibility_validation_in_total_budget": true,
+    "allow_short_training_checkpoint_if_all_conditions_met": true,
+    "require_full_run_stage_label": false,
+    "use_partial_validation_score_for_final_selection": false,
+    "use_predicted_future_performance_for_final_selection": false,
+    "use_historical_source_scores_as_target_evaluation": false,
+    "allow_post_budget_validation_to_change_final_selection": false,
+    "record_actual_training_stage_and_amount": true,
+    "relabel_short_training_as_full_training": false
+  },
+  "existing_implementation_audit": {
+    "navigator_final_summary": "filters_results_using_full_equivalent_training_stage",
+    "legacy_comparison_harness": "has_summary_filters_full_stages_and_generic_finalization_requires_highest_fidelity",
+    "required_for_this_study": "bind_all_methods_to_shared_saved_checkpoint_and_full_validation_eligibility",
+    "change_experience_storage_or_stage_aware_admission": false
+  },
+  "independent_test": {
+    "use_for_candidate_selection": false,
+    "use_for_checkpoint_or_epoch_selection": false,
+    "evaluate_after_final_model_selection_is_fixed": true
+  },
+  "scope": {
+    "defines_final_model_selection": true,
+    "defines_training_loss": false,
+    "defines_intermediate_search_scoring": false
+  },
+  "budget_finalization_policy": "budget_policy.json#budget_finalization",
+  "training_loss_policy": "training_loss_policy.json",
+  "pending_details": [
+    "validation_and_checkpoint_saving_schedule",
+    "shared_eligibility_coverage_finite_score_and_budget_cutoff_checks",
+    "deterministic_tie_breaking"
+  ],
+  "runtime_binding_status": "declaration_only_formal_runners_not_yet_bound"
+}

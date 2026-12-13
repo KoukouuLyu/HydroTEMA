@@ -1,0 +1,20 @@
+module_id: cm.gr4j_muskingum.reference
+spec_type: process_composite
+process_chain:
+  - cm.gr4j_production.reference
+  - cm.differentiable_muskingum.reference
+flux_edges:
+  - source: cm.gr4j_production.reference.generated_runoff
+    target: cm.differentiable_muskingum.reference.generated_runoff(mm/day)
+fidelity_scope: standard_gr4j_production_store_followed_by_differentiable_lumped_muskingum_routing
+time_scale: daily
+units:
+  storage_and_fluxes: mm
+  discharge_rate: mm/day
+parameters:
+  production_capacity_mm: [1.0, 2000.0]
+  travel_time_days: [0.1, 60.0]
+  weighting: [0.0, 0.5]
+notes:
+  - This is an explicit process composite, not the canonical full GR4J routing structure.
+  - Muskingum receives generated runoff; precipitation is never used as routing inflow.

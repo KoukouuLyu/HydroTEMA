@@ -1,0 +1,23 @@
+module_id: phy.water_balance_residual.storage_conservation
+spec_type: residual_constraint
+constraint_family: physics_constraint_loss
+constraint_type: discrete_conservation
+equation_id: water_balance_residual.storage_conservation
+equation_family: water_balance
+required_outputs:
+  - physics_penalty
+  - residual_terms
+residual_terms:
+  - storage_change
+  - precipitation
+  - evapotranspiration_proxy
+  - percolation
+  - routed_flow
+residual_equation: storage_change = precipitation - evapotranspiration_proxy - percolation - routed_flow
+storage_change_source: independent_neural_storage_change_head
+description: >
+  A discrete lumped residual using an independently predicted storage-change
+  term. Evapotranspiration and percolation remain explicit simplified proxies.
+notes:
+  - This is a discrete lumped water-balance residual, not a PDE residual.
+  - It is assumption-backed because storage observations are not supplied.

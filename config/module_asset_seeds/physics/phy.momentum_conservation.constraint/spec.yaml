@@ -1,0 +1,43 @@
+module_id: phy.momentum_conservation.constraint
+spec_type: residual_constraint
+constraint_family: physics_constraint_loss
+constraint_name: momentum_conservation_kinematic_wave
+constraint_type: consistency_proxy
+equation_id: saint_venant_momentum.kinematic_wave
+equation_family: momentum_conservation
+description: >
+  Applies a lumped temporal-routing consistency proxy inspired by the
+  kinematic-wave relation ∂Q/∂t + c·∂Q/∂x ≈ 0. Because the project has no
+  observed spatial flow gradient, channel geometry or boundary-condition
+  solver in this path, it is not a Saint-Venant PDE residual.
+
+  Reference: Tran et al. (2025) "Physics-Informed Neural Networks for
+  Solving the Two-Dimensional Shallow Water Equations With Terrain
+  Topography and Rainfall Source Terms", Water Resources Research 61(4).
+
+  The full Saint-Venant momentum equation is:
+    ∂Q/∂t + ∂(β·Q²/A)/∂x + g·A·(∂h/∂x + Sf - S0) = 0
+  where:
+    Q = discharge, A = cross-sectional area, h = flow depth,
+    Sf = friction slope, S0 = bed slope, β = momentum correction factor.
+  The kinematic-wave approximation drops the inertial and pressure terms,
+  retaining only the friction-gravity balance.
+
+required_outputs:
+  - physics_penalty
+  - residual_terms
+residual_terms:
+  - flow_temporal_gradient
+  - flow_spatial_gradient_proxy
+  - wave_celerity_estimate
+  - precipitation_intensity
+residual_equation: >
+  flow_temporal_gradient + wave_celerity_estimate * (-Q / 10 km) ≈ 0,
+  where flow_temporal_gradient is a one-day forward difference and
+  wave_celerity_estimate = c0 * mean(Q)^0.4.
+parameter_ranges:
+  wave_celerity_coefficient_c0: [0.5, 5.0]
+limitations:
+  - no_observed_spatial_gradient
+  - no_channel_geometry
+  - no_enforced_boundary_conditions

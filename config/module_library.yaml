@@ -1,0 +1,1072 @@
+schema_version: 2
+module_aliases:
+  cm.differentiable_gr4j.reference: cm.gr4j.reference
+  cpl.physics_constraint_pde_residual: cpl.physics_constraint_loss
+modules:
+  - module_id: dd.cudalstm.reference
+    module_type: data_driven
+    implementation_mode: builtin_reference
+    entrypoint: cudalstm
+    compatible_with:
+      architecture_family: [pure_data_driven, hybrid, physics_guided]
+      data_driven_model_type: [lstm, cudalstm, customlstm]
+    config_requirements:
+      model_name: cudalstm
+      template_section_names: [Embedding network, General]
+    applicability:
+      suitable_conditions: [daily_rainfall_runoff_memory, regional_training, long_recession_dynamics]
+      required_data_conditions: [sequential_meteorological_inputs]
+      known_failure_modes: [extreme_flow_smoothing, weak_process_interpretability]
+      literature_refs: [https://hess.copernicus.org/articles/22/6005/2018/]
+  - module_id: dd.gru.reference
+    module_type: data_driven
+    implementation_mode: builtin_reference
+    entrypoint: gru
+    compatible_with:
+      architecture_family: [pure_data_driven, hybrid, physics_guided]
+      data_driven_model_type: [gru]
+    config_requirements:
+      model_name: gru
+      template_section_names: [Embedding network, General]
+    applicability:
+      suitable_conditions: [compact_recurrent_baseline, moderate_sequence_memory, limited_training_budget]
+      required_data_conditions: [sequential_meteorological_inputs]
+      known_failure_modes: [extreme_flow_smoothing, limited_long_memory_relative_to_lstm]
+      literature_refs: [https://arxiv.org/abs/1406.1078]
+  - module_id: dd.transformer.reference
+    module_type: data_driven
+    implementation_mode: builtin_reference
+    entrypoint: transformer
+    compatible_with:
+      architecture_family: [pure_data_driven, hybrid, physics_guided]
+      data_driven_model_type: [transformer]
+    config_requirements:
+      model_name: transformer
+      required_fields:
+        transformer_nheads: 4
+        transformer_nlayers: 4
+        transformer_dim_feedforward: 32
+        transformer_dropout: 0.0
+        transformer_positional_encoding_type: sum
+        transformer_positional_dropout: 0.0
+      template_section_names: [Transformer, Embedding network, General]
+    applicability:
+      suitable_conditions: [long_range_dependencies, multivariate_forcing_interactions, parallel_sequence_training]
+      required_data_conditions: [sequential_meteorological_inputs, sufficient_training_samples]
+      known_failure_modes: [data_hungry_attention, weak_inductive_bias_for_small_basin_sets]
+      literature_refs: [https://arxiv.org/abs/1706.03762]
+  - module_id: dd.mamba.reference
+    module_type: data_driven
+    implementation_mode: builtin_reference
+    entrypoint: mamba
+    compatible_with:
+      architecture_family: [pure_data_driven, hybrid, physics_guided]
+      data_driven_model_type: [mamba]
+    config_requirements:
+      model_name: mamba
+      required_python_modules: [mamba_ssm]
+      template_section_names: [Embedding network, General]
+    applicability:
+      suitable_conditions: [long_sequences, linear_time_state_space_modeling, memory_efficient_training]
+      required_data_conditions: [sequential_meteorological_inputs, mamba_runtime_available]
+      known_failure_modes: [optional_runtime_dependency, limited_hydrological_validation]
+      literature_refs: [https://arxiv.org/abs/2312.00752]
+  - module_id: dd.tcn.reference
+    module_type: data_driven
+    implementation_mode: renderer
+    entrypoint: tcn
+    compatible_with:
+      architecture_family: [hybrid, physics_guided]
+      data_driven_model_type: [tcn, temporal_convolutional_network]
+    config_requirements:
+      model_name: tcn
+      template_section_names: [Embedding network, General]
+    applicability:
+      suitable_conditions: [multi_scale_local_response, stable_parallel_convolution, finite_receptive_field]
+      required_data_conditions: [sequential_meteorological_inputs, receptive_field_matches_lag]
+      known_failure_modes: [insufficient_receptive_field, weak_long_recession_memory]
+      literature_refs: [https://arxiv.org/abs/1803.01271]
+  - module_id: dd.mclstm.reference
+    module_type: data_driven
+    implementation_mode: builtin_reference
+    entrypoint: mclstm
+    compatible_with:
+      architecture_family: [pure_data_driven, physics_guided]
+      data_driven_model_type: [mclstm]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      required_input_roles: [precipitation]
+      interface_contract: [mass_input_required]
+    config_requirements:
+      model_name: mclstm
+      required_fields:
+        mass_inputs: [prcp(mm/day)]
+        custom_normalization:
+          prcp(mm/day):
+            centering: null
+            scaling: null
+          streamflow:
+            centering: null
+            scaling: null
+      template_section_names: [Embedding network, General]
+      guidance_notes:
+        - MC-LSTM requires a single mass input and unnormalized mass/target variables.
+        - dynamics_embedding is not supported for MC-LSTM.
+    applicability:
+      suitable_conditions: [mass_conserving_state, water_balance_inductive_bias, long_memory_cells]
+      required_data_conditions: [sequential_meteorological_inputs, native_mass_input]
+      known_failure_modes: [single_mass_input_only, head_ignored, custom_normalization_required]
+      literature_refs: [https://arxiv.org/abs/2101.05186]
+  - module_id: dd.ealstm.reference
+    module_type: data_driven
+    implementation_mode: builtin_reference
+    entrypoint: ealstm
+    compatible_with:
+      architecture_family: [pure_data_driven, physics_guided]
+      data_driven_model_type: [ealstm]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      required_input_roles: [precipitation]
+      interface_contract: [static_inputs_required]
+    config_requirements:
+      model_name: ealstm
+      template_section_names: [Embedding network, General]
+      guidance_notes:
+        - EA-LSTM requires static attributes (x_s or x_one_hot) in the forward pass.
+    applicability:
+      suitable_conditions: [static_conditioned_input_gate, low_observation_basin_generalization, catchment_attribute_anchoring]
+      required_data_conditions: [sequential_meteorological_inputs, static_attributes_available]
+      known_failure_modes: [requires_static_inputs, no_static_support_in_single_basin_default]
+      literature_refs: [https://hess.copernicus.org/articles/23/5089/2019/]
+  - module_id: cm.gr4j.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: gr4j_reference
+    new_experiment_status: active
+    mechanism_family: gr4j
+    module_level: full_model
+    process_role: [rainfall_runoff, production_store, routing_store]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: differentiable_lumped_daily_gr4j
+    implementation_lineage:
+      canonical_module_id: cm.gr4j.reference
+      aliases: [cm.differentiable_gr4j.reference]
+      duplicate_evidence: identical_process_code_except_class_name_and_docstring
+      shared_process_cores:
+        production: hydroautoscientist.experimentation.mechanism_processes.gr4j_production_step
+    canonical_coupling:
+      strategies: [residual_correction, parallel_fusion, serial_cascade, differentiable_embedding, dynamic_parameterization]
+    direct_endpoints: [water_balance_closure, production_store_state, routing_store_state]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [gr4j, differentiable_gr4j]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_static_attributes: []
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      proxy_terms: [potential_evapotranspiration_from_meteorology]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, conceptual_parameters, routing_flow]
+      optional_outputs: [base_flow]
+      state_size: 4
+      parameter_count: 4
+    applicability:
+      regime_tags: [humid, semi_humid, arid]
+      suitable_conditions: [general_rainfall_runoff, compact_bucket_memory, low_parameter_count]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [weak_snow_process_representation, limited_intermittent_flow_gate]
+      literature_refs: [docs/references/conceptual_modules.md, https://doi.org/10.1016/S0022-1694(03)00225-7]
+  - module_id: cm.hbv.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: hbv_conceptual_branch
+    new_experiment_status: active
+    mechanism_family: hbv
+    module_level: full_model
+    process_role: [snow, soil_moisture, quickflow, baseflow]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: differentiable_lumped_daily_full_process_hbv
+    implementation_lineage:
+      canonical_module_id: cm.hbv.reference
+      held_variants: [cm.differentiable_hbv.reference]
+      shared_process_cores:
+        snow: hydroautoscientist.experimentation.mechanism_processes.hbv_snow_step
+    canonical_coupling:
+      strategies: [residual_correction, parallel_fusion, serial_cascade, differentiable_embedding, dynamic_parameterization]
+    direct_endpoints: [water_balance_closure, snow_storage, soil_storage, slow_store, base_flow]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [hbv]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_static_attributes: []
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      proxy_terms: [potential_evapotranspiration_from_meteorology]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, base_flow, conceptual_prediction, conceptual_parameters]
+      state_size: 5
+      parameter_count: 9
+    applicability:
+      regime_tags: [snow, humid, semi_humid]
+      suitable_conditions: [snow_accumulation_melt, soil_moisture_accounting, quick_slow_response]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [weak_intermittent_zero_flow_representation]
+      literature_refs: [docs/references/conceptual_modules.md, https://www.smhi.se/en/publications-from-smhi/publications/1992-09-03-the-hbv-model---its-structure-and-applications.]
+  - module_id: cm.dryland_bucket.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: dryland_bucket_conceptual_branch
+    new_experiment_status: deprecated
+    mechanism_family: legacy_dryland_bucket
+    module_level: full_model
+    process_role: [soil_bucket, transmission_loss_proxy, zero_flow_gate]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: project_specific_bucket_not_a_complete_literature_model
+    implementation_lineage:
+      canonical_module_id: cm.dryland_bucket.reference
+      replacement_family: dryp_derived
+      historical_compatibility_only: true
+    canonical_coupling: {}
+    direct_endpoints: [legacy_bucket_storage, legacy_transmission_loss_proxy]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [dryland_bucket, arid_bucket]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day), pet(mm/day)]
+      optional_dynamic_variables: [tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_static_attributes: []
+      required_static_features: [aridity, pet_mean, p_mean]
+      alternative_static_feature_groups:
+        soil_storage:
+          any_of: [soil_water_capacity, soil_texture, soil_conductivity_proxy]
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, base_flow, conceptual_prediction]
+      state_size: 5
+    applicability:
+      regime_tags: [arid, intermittent_flow, low_flow]
+      suitable_conditions: [dry_soil_deficit_memory, transmission_loss, zero_flow_suppression]
+      required_data_conditions: [native_pet_available, aridity_static_available, soil_static_available]
+      known_failure_modes: [requires_static_attributes, single_basin_proxy_static_normalization_risk]
+      literature_refs: [docs/references/dryland_modules.md]
+  - module_id: cm.differentiable_muskingum.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: differentiable_muskingum_conceptual_branch
+    new_experiment_status: chain_only
+    mechanism_family: muskingum
+    module_level: process_component
+    process_role: [channel_routing]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: differentiable_lumped_daily_routing_with_explicit_inflow_contract
+    implementation_lineage:
+      canonical_module_id: cm.differentiable_muskingum.reference
+    canonical_coupling:
+      required_input_role: upstream_inflow_or_generated_runoff
+      precipitation_proxy_allowed: explicit_fallback_only
+    direct_endpoints: [peak_lag, hydrograph_attenuation, routing_storage]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [differentiable_muskingum, muskingum_cunge, muskingum]
+    data_requirements:
+      required_dynamic_variables: [upstream_inflow(mm/day)]
+      alternative_dynamic_variables: [generated_runoff(mm/day)]
+      optional_dynamic_variables: [prcp(mm/day)]
+      required_static_attributes: []
+      required_static_features: []
+      required_input_roles: [upstream_inflow_or_generated_runoff]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction]
+      optional_outputs: [base_flow]
+      state_size: 3
+    applicability:
+      regime_tags: [flashy, humid, snow]
+      suitable_conditions: [peak_timing_delay, flood_wave_diffusion, channel_storage_dynamics]
+      required_data_conditions: [upstream_inflow_or_generated_runoff_available]
+      known_failure_modes: [no_soil_or_evap_processes, no_raw_caravan_routing_inflow, precipitation_fallback_requires_explicit_opt_in]
+      literature_refs: [docs/references/routing_modules.md]
+  - module_id: cm.gr4j_muskingum.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: gr4j_production_muskingum_process_chain
+    new_experiment_status: active
+    mechanism_family: gr4j_muskingum_composite
+    module_level: process_composite
+    process_role: [production_store, evapotranspiration, generated_runoff, channel_routing]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: standard_gr4j_production_store_followed_by_differentiable_lumped_muskingum_routing
+    implementation_lineage:
+      canonical_module_id: cm.gr4j_muskingum.reference
+      process_chain: [cm.gr4j_production.reference, cm.differentiable_muskingum.reference]
+      shared_process_cores:
+        production: hydroautoscientist.experimentation.mechanism_processes.gr4j_production_step
+        routing: hydroautoscientist.experimentation.mechanism_processes.muskingum_routing_sequence
+    canonical_coupling:
+      strategies: [residual_correction, parallel_fusion, serial_cascade, differentiable_embedding]
+      flux_edges: [generated_runoff_to_muskingum_inflow]
+    direct_endpoints: [production_store_closure, generated_runoff, peak_lag, routing_storage]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [gr4j_muskingum]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      required_static_attributes: []
+      interface_contract: [dynamic_inputs_from_x_d, explicit_process_flux_edges, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, generated_runoff, routing_flow, routing_storage, actual_evapotranspiration]
+      optional_outputs: [base_flow]
+      state_size: 6
+    applicability:
+      regime_tags: [flashy, humid, semi_humid]
+      suitable_conditions: [production_store_memory_with_explicit_channel_delay]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [not_canonical_gr4j_routing, lumped_single_reach, muskingum_coefficient_clipping]
+      literature_refs: [docs/references/conceptual_modules.md, docs/references/routing_modules.md]
+  - module_id: cm.snow_process.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: snow_process_conceptual_branch
+    new_experiment_status: active
+    mechanism_family: temperature_index_snow
+    module_level: process_component
+    process_role: [snow_accumulation, snowmelt]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: simplified_lumped_temperature_index_snow_process
+    implementation_lineage:
+      canonical_module_id: cm.snow_process.reference
+      future_shared_core_family: hbv
+    canonical_coupling:
+      output_role: liquid_water_input
+    direct_endpoints: [snow_mass_closure, snow_storage, melt_flux]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [snow_process, snow_melt, snow17, temperature_index_snow]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day), tmax(C), tmin(C)]
+      optional_dynamic_variables: [srad(W/m2), swe(mm)]
+      required_static_attributes: []
+      required_static_features: []
+      required_input_roles: [precipitation]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction]
+      optional_outputs: [base_flow]
+      state_size: 5
+    applicability:
+      regime_tags: [snow]
+      suitable_conditions: [snow_accumulation_melt, seasonal_lag, melt_driven_spring_freshet]
+      required_data_conditions: [precipitation_and_temperature_available]
+      known_failure_modes: [no_soil_or_evap_processes, single_lumped_snowpack, no_refreeze_or_sublimation]
+      literature_refs: [docs/references/snow_modules.md]
+  - module_id: cm.differentiable_hbv.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: differentiable_hbv_conceptual_branch
+    new_experiment_status: held_parameterization_variant
+    mechanism_family: hbv
+    module_level: full_model
+    process_role: [soil_moisture, quickflow, baseflow, climate_conditioned_parameters]
+    parameterization: climate_summary_parameter_head
+    differentiable: true
+    fidelity_scope: hbv_variant_without_explicit_complete_snow_process
+    implementation_lineage:
+      canonical_module_id: cm.hbv.reference
+      variant_role: parameterization_variant
+    canonical_coupling: {}
+    direct_endpoints: [soil_storage, slow_store, base_flow]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [differentiable_hbv]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_static_attributes: []
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      proxy_terms: [potential_evapotranspiration_from_meteorology]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, base_flow, conceptual_prediction]
+      state_size: 5
+    applicability:
+      regime_tags: [snow, humid, semi_humid]
+      suitable_conditions: [soil_moisture_accounting, quick_slow_response, hybrid_state_learning]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [no_explicit_snow_accumulation_melt, weak_arid_zero_flow_representation, over_smooth_low_flows]
+      literature_refs: [docs/references/dryland_modules.md]
+  - module_id: cm.hbv_snow.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: hbv_snow_process_branch
+    new_experiment_status: active
+    mechanism_family: hbv
+    module_level: process_component
+    process_role: [snow_accumulation, snowmelt, liquid_water_input]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: hbv_threshold_phase_partition_and_degree_day_melt
+    implementation_lineage:
+      canonical_module_id: cm.hbv_snow.reference
+      parent_full_model: cm.hbv.reference
+      shared_process_core: hydroautoscientist.experimentation.mechanism_processes.hbv_snow_step
+    canonical_coupling:
+      output_role: liquid_water_input_to_soil_process
+    direct_endpoints: [snow_mass_closure, snow_storage, snowmelt]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [hbv_snow]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day), tmax(C), tmin(C)]
+      required_input_roles: [precipitation, temperature]
+      interface_contract: [dynamic_inputs_from_x_d, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, liquid_input, snowfall, snowmelt]
+      optional_outputs: [base_flow]
+      state_size: 4
+    applicability:
+      regime_tags: [snow]
+      suitable_conditions: [hbv_compatible_snow_partition, degree_day_melt]
+      required_data_conditions: [precipitation_and_temperature_available]
+      known_failure_modes: [no_refreezing, no_sublimation, no_elevation_bands]
+      literature_refs: [docs/references/snow_modules.md]
+  - module_id: cm.gr4j_production.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: gr4j_production_process_branch
+    new_experiment_status: active
+    mechanism_family: gr4j
+    module_level: process_component
+    process_role: [production_store, evapotranspiration, generated_runoff]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: standard_gr4j_production_store_without_routing
+    implementation_lineage:
+      canonical_module_id: cm.gr4j_production.reference
+      parent_full_model: cm.gr4j.reference
+      shared_process_core: hydroautoscientist.experimentation.mechanism_processes.gr4j_production_step
+    canonical_coupling:
+      output_role: generated_runoff_to_routing_process
+    direct_endpoints: [production_store_closure, actual_evapotranspiration, percolation]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [gr4j_production]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day), pet(mm/day)]
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      interface_contract: [dynamic_inputs_from_x_d, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, generated_runoff, actual_evapotranspiration, percolation]
+      optional_outputs: [base_flow]
+      state_size: 4
+    applicability:
+      regime_tags: [humid, semi_humid]
+      suitable_conditions: [production_store_memory, evapotranspiration_partition]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [no_unit_hydrograph_routing, output_is_not_final_discharge]
+      literature_refs: [docs/references/conceptual_modules.md]
+  - module_id: cm.xaj_tension_water.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: xaj_tension_water_process_branch
+    new_experiment_status: active
+    mechanism_family: xaj
+    module_level: process_component
+    process_role: [three_layer_evapotranspiration, saturation_excess_runoff]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: xaj_tension_water_and_saturation_excess_without_source_separation_or_routing
+    implementation_lineage:
+      canonical_module_id: cm.xaj_tension_water.reference
+      parent_full_model: cm.xaj.reference
+      shared_process_core: hydroautoscientist.experimentation.mechanism_processes.xaj_tension_water_step
+    canonical_coupling:
+      output_role: generated_runoff_to_source_separation
+    direct_endpoints: [tension_water_closure, actual_evapotranspiration, saturation_excess_runoff]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [xaj_tension_water]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day), pet(mm/day)]
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      interface_contract: [dynamic_inputs_from_x_d, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, generated_runoff, actual_evapotranspiration]
+      optional_outputs: [base_flow]
+      state_size: 5
+    applicability:
+      regime_tags: [humid, semi_humid]
+      suitable_conditions: [saturation_excess_runoff, three_layer_evapotranspiration]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [no_source_separation, no_routing, weak_infiltration_excess_representation]
+      literature_refs: [docs/references/conceptual_modules.md]
+  - module_id: cm.shm.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: shm_conceptual_branch
+    new_experiment_status: active
+    mechanism_family: shm
+    module_level: full_model
+    process_role: [dynamic_parameterization]
+    parameterization: global_or_time_varying_neural_parameters
+    differentiable: true
+    fidelity_scope: local_differentiable_five_store_shm_with_named_inputs
+    implementation_lineage:
+      canonical_module_id: cm.shm.reference
+      implementation_owner: hydroautoscientist
+      reference_implementation: neuralhydrology.modelzoo.shm.SHM
+    canonical_coupling:
+      strategies: [residual_correction, parallel_fusion, serial_cascade, differentiable_embedding, dynamic_parameterization]
+      dynamic_parameter_scope: per_time_step
+    direct_endpoints: [water_balance_closure, snow_storage, fast_flow, interflow, base_flow]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [shm]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day), tmax(C), tmin(C)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      required_static_attributes: []
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal, dynamic_parameter_logits]
+    output_contract:
+      expected_outputs: [conceptual_state, base_flow, conceptual_prediction, conceptual_parameters]
+      state_size: 5
+      parameter_count: 8
+    applicability:
+      suitable_conditions: [dynamic_parameterization, differentiable_conceptual_hybrid, process_state_conditioning]
+      required_data_conditions: [precipitation_temperature_and_pet_support]
+      known_failure_modes: [lumped_store_simplification, time_varying_parameter_identifiability]
+      literature_refs: [docs/references/conceptual_modules.md, https://neuralhydrology.readthedocs.io/en/stable/api/neuralhydrology.modelzoo.hybridmodel.html]
+  - module_id: cm.dryp_infiltration.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: dryp_infiltration_runoff_partition
+    new_experiment_status: active
+    mechanism_family: dryp_derived
+    module_level: process_component
+    process_role: [infiltration, infiltration_excess_runoff]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: clean_room_lumped_daily_multi_scale_schaake_derivation
+    implementation_lineage:
+      canonical_module_id: cm.dryp_infiltration.reference
+      source_paper: 10.5194/gmd-14-6893-2021
+      source_equations: [9, 10, 11]
+      full_dryp_reproduction: false
+    canonical_coupling:
+      input_role: precipitation
+      output_roles: [infiltration, generated_runoff]
+    direct_endpoints: [infiltration, infiltration_excess_runoff, soil_storage]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [dryp_infiltration]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      required_input_roles: [precipitation]
+      interface_contract: [dynamic_inputs_from_x_d, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, infiltration, infiltration_excess_runoff]
+      optional_outputs: [base_flow]
+      state_size: 4
+    applicability:
+      regime_tags: [arid, semi_arid, infiltration_excess]
+      suitable_conditions: [dryland_infiltration_excess_partition, soil_moisture_limited_infiltration]
+      required_data_conditions: [precipitation_available]
+      known_failure_modes: [daily_rainfall_intensity_aggregation, lumped_soil_heterogeneity]
+      literature_refs: [https://doi.org/10.5194/gmd-14-6893-2021]
+  - module_id: cm.dryp_unsaturated_zone.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: dryp_unsaturated_zone_water_balance
+    new_experiment_status: chain_only
+    mechanism_family: dryp_derived
+    module_level: process_component
+    process_role: [soil_storage, evapotranspiration, diffuse_recharge]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: clean_room_lumped_daily_unsaturated_zone_derivation
+    implementation_lineage:
+      canonical_module_id: cm.dryp_unsaturated_zone.reference
+      source_paper: 10.5194/gmd-14-6893-2021
+      source_equations: [21]
+      full_dryp_reproduction: false
+    canonical_coupling:
+      input_roles: [infiltration, transmission_loss]
+      output_roles: [actual_evapotranspiration, diffuse_recharge, soil_excess_runoff]
+    direct_endpoints: [soil_water_closure, actual_evapotranspiration, diffuse_recharge]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [dryp_unsaturated_zone]
+    data_requirements:
+      required_dynamic_variables: [infiltration(mm/day), pet(mm/day)]
+      optional_dynamic_variables: [transmission_loss(mm/day)]
+      required_input_roles: [infiltration, potential_evapotranspiration]
+      interface_contract: [dynamic_inputs_from_x_d, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, actual_evapotranspiration, diffuse_recharge]
+      optional_outputs: [base_flow]
+      state_size: 4
+    applicability:
+      regime_tags: [arid, semi_arid, soil_water_limited]
+      suitable_conditions: [dryland_soil_water_partition, diffuse_recharge_estimation]
+      required_data_conditions: [infiltration_and_pet_available]
+      known_failure_modes: [daily_bucket_simplification, no_saturated_zone_feedback]
+      literature_refs: [https://doi.org/10.5194/gmd-14-6893-2021]
+  - module_id: cm.dryp_ephemeral_channel.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: dryp_ephemeral_channel_routing
+    new_experiment_status: chain_only
+    mechanism_family: dryp_derived
+    module_level: process_component
+    process_role: [channel_routing, transmission_loss, focused_recharge]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: clean_room_lumped_daily_channel_mass_balance_derivation
+    implementation_lineage:
+      canonical_module_id: cm.dryp_ephemeral_channel.reference
+      source_paper: 10.5194/gmd-14-6893-2021
+      source_equations: [18, 19, 20]
+      full_dryp_reproduction: false
+    canonical_coupling:
+      input_role: upstream_inflow_or_generated_runoff
+      output_roles: [routed_discharge, transmission_loss, focused_recharge_candidate]
+    direct_endpoints: [channel_mass_closure, transmission_loss, focused_recharge_candidate]
+    compatible_with:
+      architecture_family: [hybrid]
+      conceptual_model_type: [dryp_ephemeral_channel]
+    data_requirements:
+      required_dynamic_variables: [generated_runoff(mm/day)]
+      alternative_dynamic_variables: [upstream_inflow(mm/day)]
+      required_input_roles: [upstream_inflow_or_generated_runoff]
+      interface_contract: [dynamic_inputs_from_x_d, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, transmission_loss, focused_recharge_candidate]
+      optional_outputs: [base_flow]
+      state_size: 3
+    applicability:
+      regime_tags: [arid, ephemeral_channel, transmission_loss]
+      suitable_conditions: [ephemeral_channel_routing, transmission_loss_and_focused_recharge]
+      required_data_conditions: [upstream_inflow_or_generated_runoff_available]
+      known_failure_modes: [lumped_channel_geometry, no_water_table_feedback]
+      literature_refs: [https://doi.org/10.5194/gmd-14-6893-2021]
+  - module_id: cm.dryp_lumped_composite.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: dryp_derived_lumped_process_composite
+    new_experiment_status: active
+    mechanism_family: dryp_derived
+    module_level: process_composite
+    process_role: [infiltration, soil_storage, evapotranspiration, diffuse_recharge, channel_routing, transmission_loss]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: clean_room_lumped_daily_dryp_derived_process_composite
+    implementation_lineage:
+      canonical_module_id: cm.dryp_lumped_composite.reference
+      source_paper: 10.5194/gmd-14-6893-2021
+      process_chain: [cm.dryp_infiltration.reference, cm.dryp_unsaturated_zone.reference, cm.dryp_ephemeral_channel.reference]
+      full_dryp_reproduction: false
+      shared_process_cores:
+        infiltration: hydroautoscientist.experimentation.mechanism_processes.dryp_infiltration_partition_step
+        unsaturated_zone: hydroautoscientist.experimentation.mechanism_processes.dryp_unsaturated_zone_step
+        channel: hydroautoscientist.experimentation.mechanism_processes.dryp_ephemeral_channel_step
+    canonical_coupling:
+      strategies: [residual_correction, parallel_fusion, serial_cascade, differentiable_embedding]
+      flux_edges: [infiltration_to_unsaturated_zone, generated_runoff_to_ephemeral_channel]
+    direct_endpoints: [whole_chain_water_closure, soil_storage, diffuse_recharge, transmission_loss, routed_discharge]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [dryp_lumped_composite]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      required_static_attributes: []
+      interface_contract: [dynamic_inputs_from_x_d, explicit_process_flux_edges, optional_base_flow]
+    output_contract:
+      expected_outputs: [conceptual_state, conceptual_prediction, infiltration, actual_evapotranspiration, diffuse_recharge, transmission_loss, focused_recharge_candidate]
+      optional_outputs: [base_flow]
+      state_size: 10
+    applicability:
+      regime_tags: [arid, semi_arid, ephemeral_channel]
+      suitable_conditions: [dryland_water_partition, soil_water_limited_response, transmission_loss]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [lumped_daily_simplification, no_saturated_groundwater_feedback, channel_loss_not_fed_back_to_soil_in_v1]
+      literature_refs: [https://doi.org/10.5194/gmd-14-6893-2021, docs/references/dryland_modules.md]
+  - module_id: phy.water_balance.constraint
+    module_type: physics
+    implementation_mode: renderer
+    entrypoint: water_balance_conservation
+    new_experiment_status: active
+    mechanism_family: water_balance
+    module_level: formula_constraint
+    process_role: [discrete_mass_conservation]
+    parameterization: none
+    differentiable: true
+    fidelity_scope: window_aggregated_water_partition_proxy_with_terminal_storage_assumption
+    implementation_lineage:
+      canonical_module_id: phy.water_balance.constraint
+    canonical_coupling:
+      module_id: cpl.physics_constraint_loss
+      residual_type: discrete_conservation
+    direct_endpoints: [window_mean_water_partition_residual]
+    compatible_with:
+      architecture_family: [physics_guided]
+      coupling_strategy: [physics_constraint_loss]
+      coupling_module_ids: [cpl.physics_constraint_loss]
+      coupling_constraint_type: [conservation]
+      physics_module_type: [physics_constraint, water_balance_conservation, water_balance, water_balance_constraint]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation]
+      interface_contract: [physics_penalty_required, precipitation_feature_missing]
+    output_contract:
+      expected_outputs: [physics_penalty]
+    applicability:
+      suitable_conditions: [long_sequence_water_partition_regularization]
+      required_data_conditions: [precipitation_and_physical_target_scaler]
+      known_failure_modes: [non_negligible_terminal_storage_change, evapotranspiration_proxy_bias]
+      literature_refs: [docs/references/formula_constraints.md]
+  - module_id: phy.water_balance_residual.storage_conservation
+    module_type: physics
+    implementation_mode: renderer
+    entrypoint: water_balance_residual
+    new_experiment_status: active
+    mechanism_family: water_balance
+    module_level: formula_constraint
+    process_role: [discrete_storage_conservation]
+    parameterization: none
+    differentiable: true
+    fidelity_scope: assumption_backed_discrete_storage_residual_with_independent_storage_change_head
+    implementation_lineage:
+      canonical_module_id: phy.water_balance_residual.storage_conservation
+      former_coupling_module_id: cpl.physics_constraint_pde_residual
+    canonical_coupling:
+      module_id: cpl.physics_constraint_loss
+      residual_type: discrete_conservation
+    direct_endpoints: [water_balance_residual, storage_change]
+    compatible_with:
+      architecture_family: [physics_guided]
+      coupling_strategy: [physics_constraint_loss]
+      coupling_module_ids: [cpl.physics_constraint_loss]
+      coupling_constraint_type: [conservation]
+      physics_module_type: [water_balance_residual, water_balance_pde_residual, storage_conservation_residual]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation]
+      interface_contract: [physics_penalty_required, precipitation_feature_missing]
+    output_contract:
+      expected_outputs: [physics_penalty, residual_terms]
+    applicability:
+      suitable_conditions: [storage_change_regularization_without_storage_observations]
+      required_data_conditions: [precipitation_and_physical_target_scaler]
+      known_failure_modes: [latent_storage_non_identifiability, fixed_evapotranspiration_and_percolation_proxies]
+      literature_refs: [docs/references/formula_constraints.md]
+  - module_id: cpl.residual_correction
+    module_type: coupling_template
+    implementation_mode: renderer
+    entrypoint: residual_correction
+    compatible_with:
+      architecture_family: [hybrid]
+      coupling_strategy: [residual_correction]
+    output_contract:
+      expected_outputs: [y_hat, conceptual_prediction]
+  - module_id: cpl.parallel_fusion
+    module_type: coupling_template
+    implementation_mode: renderer
+    entrypoint: parallel_fusion
+    compatible_with:
+      architecture_family: [hybrid]
+      coupling_strategy: [parallel_fusion]
+    output_contract:
+      expected_outputs: [y_hat, conceptual_prediction]
+  - module_id: cpl.serial_cascade
+    module_type: coupling_template
+    implementation_mode: renderer
+    entrypoint: serial_cascade
+    compatible_with:
+      architecture_family: [hybrid]
+      coupling_strategy: [serial_cascade]
+    output_contract:
+      expected_outputs: [y_hat, conceptual_state, base_flow]
+  - module_id: cpl.differentiable_embedding
+    module_type: coupling_template
+    implementation_mode: renderer
+    entrypoint: differentiable_embedding
+    compatible_with:
+      architecture_family: [hybrid]
+      coupling_strategy: [differentiable_embedding]
+    output_contract:
+      expected_outputs: [y_hat, conceptual_state, base_flow, conceptual_prediction]
+  - module_id: cpl.dynamic_parameterization
+    module_type: coupling_template
+    implementation_mode: renderer
+    entrypoint: dynamic_parameterization
+    new_experiment_status: active
+    mechanism_family: dynamic_parameterization
+    module_level: coupling_template
+    process_role: [neural_to_conceptual_parameter_mapping]
+    parameterization: per_time_step
+    differentiable: true
+    fidelity_scope: generic_local_dynamic_parameter_protocol
+    implementation_lineage:
+      canonical_module_id: cpl.dynamic_parameterization
+      implementation_owner: hydroautoscientist
+      replaces_builtin_path: neuralhydrology.modelzoo.hybridmodel.HybridModel
+    canonical_coupling:
+      level: parameter
+      object: conceptual_parameters
+    direct_endpoints: [conceptual_parameters, parameter_logits]
+    compatible_with:
+      architecture_family: [hybrid]
+      coupling_strategy: [dynamic_parameterization]
+      coupling_level: [parameter]
+      coupling_object: [conceptual_parameters]
+      data_driven_model_type: [lstm, gru, transformer, mamba, tcn, informer, itransformer]
+      conceptual_model_type: [shm, gr4j, hbv, xaj]
+    output_contract:
+      expected_outputs: [y_hat, conceptual_state, base_flow, conceptual_prediction, conceptual_parameters, parameter_logits]
+  - module_id: cpl.physics_constraint_loss
+    module_type: coupling_template
+    implementation_mode: renderer
+    entrypoint: physics_constraint_loss
+    new_experiment_status: active
+    mechanism_family: formula_constraint_coupling
+    module_level: coupling_template
+    process_role: [constraint_loss_dispatch]
+    parameterization: delegated_to_formula_module
+    differentiable: true
+    fidelity_scope: generic_formula_constraint_dispatcher
+    implementation_lineage:
+      canonical_module_id: cpl.physics_constraint_loss
+      aliases: [cpl.physics_constraint_pde_residual]
+    canonical_coupling:
+      residual_types: [discrete_conservation, discrete_ode, pde_residual, supervised_weighting]
+    direct_endpoints: [physics_penalty, residual_terms]
+    compatible_with:
+      architecture_family: [physics_guided]
+      coupling_strategy: [physics_constraint_loss]
+      coupling_constraint_type: [conservation, consistency, pde_residual]
+    output_contract:
+      expected_outputs: [y_hat, physics_penalty, residual_terms]
+  - module_id: dd.informer.reference
+    module_type: data_driven
+    implementation_mode: renderer
+    entrypoint: informer
+    compatible_with:
+      architecture_family: [pure_data_driven, hybrid, physics_guided]
+      data_driven_model_type: [informer]
+    config_requirements:
+      template_section_names: [Embedding network, General]
+    applicability:
+      suitable_conditions: [very_long_sequences, sparse_attention, efficient_long_horizon_context]
+      required_data_conditions: [sequential_meteorological_inputs, sufficient_training_samples]
+      known_failure_modes: [data_hungry_attention, limited_small_sample_stability]
+      literature_refs: [https://ojs.aaai.org/index.php/AAAI/article/view/17325]
+  - module_id: dd.itransformer.reference
+    module_type: data_driven
+    implementation_mode: renderer
+    entrypoint: itransformer
+    compatible_with:
+      architecture_family: [pure_data_driven, hybrid, physics_guided]
+      data_driven_model_type: [itransformer]
+    config_requirements:
+      template_section_names: [Embedding network, General]
+    applicability:
+      suitable_conditions: [multivariate_forcing_interactions, variable_token_attention, long_context_forecasting]
+      required_data_conditions: [multiple_dynamic_input_variables, sufficient_training_samples]
+      known_failure_modes: [data_hungry_attention, limited_hydrological_validation]
+      literature_refs: [https://arxiv.org/abs/2310.06625]
+  - module_id: cm.xaj.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: xaj_conceptual_branch
+    new_experiment_status: active
+    mechanism_family: xaj
+    module_level: full_model
+    process_role: [saturation_excess_runoff, evapotranspiration, runoff_partition, routing]
+    parameterization: global_trainable_parameters
+    differentiable: true
+    fidelity_scope: differentiable_lumped_daily_full_process_xaj
+    implementation_lineage:
+      canonical_module_id: cm.xaj.reference
+      held_variants: [cm.differentiable_xaj.reference]
+      shared_process_cores:
+        tension_water: hydroautoscientist.experimentation.mechanism_processes.xaj_tension_water_step
+    canonical_coupling:
+      strategies: [residual_correction, parallel_fusion, serial_cascade, differentiable_embedding, dynamic_parameterization]
+    direct_endpoints: [water_balance_closure, tension_water_storage, runoff_partition, base_flow]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [xaj, xinanjiang]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_static_attributes: []
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      proxy_terms: [potential_evapotranspiration_from_meteorology]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, base_flow, conceptual_prediction, conceptual_parameters]
+      state_size: 5
+      parameter_count: 15
+    applicability:
+      regime_tags: [humid, semi_humid]
+      suitable_conditions: [xinanjiang_style_storage_excess_runoff, humid_catchment_conceptual_prior]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [arid_regime_underperformance, weak_intermittent_zero_flow_representation]
+      literature_refs: [docs/references/conceptual_modules.md, https://doi.org/10.1016/0022-1694(92)90096-E]
+  - module_id: cm.differentiable_xaj.reference
+    module_type: conceptual
+    implementation_mode: renderer
+    entrypoint: differentiable_xaj_conceptual_branch
+    new_experiment_status: held_parameterization_variant
+    mechanism_family: xaj
+    module_level: full_model
+    process_role: [saturation_excess_runoff, climate_conditioned_parameters]
+    parameterization: climate_summary_parameter_head
+    differentiable: true
+    fidelity_scope: xaj_parameterization_variant_not_separate_mechanism_family
+    implementation_lineage:
+      canonical_module_id: cm.xaj.reference
+      variant_role: parameterization_variant
+    canonical_coupling: {}
+    direct_endpoints: [water_balance_closure, tension_water_storage, runoff_partition]
+    compatible_with:
+      architecture_family: [pure_conceptual, hybrid]
+      conceptual_model_type: [differentiable_xaj, dxaj, diff_xaj]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [pet(mm/day), potential_evapotranspiration, tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_static_attributes: []
+      required_input_roles: [precipitation, potential_evapotranspiration]
+      input_support_modes: [native_input, inferred_input]
+      proxy_terms: [potential_evapotranspiration_from_meteorology]
+      interface_contract: [dynamic_inputs_from_x_d, conceptual_outputs_internal]
+    output_contract:
+      expected_outputs: [conceptual_state, base_flow, conceptual_prediction]
+      state_size: 5
+    applicability:
+      suitable_conditions: [learned_xinanjiang_parameters, saturation_excess_runoff, regionalized_process_embedding]
+      required_data_conditions: [precipitation_available, pet_native_or_inferred]
+      known_failure_modes: [weak_intermittent_zero_flow_representation, regime_transfer_uncertainty]
+      literature_refs: [docs/references/dryland_modules.md]
+  - module_id: phy.baseflow_separation.constraint
+    module_type: physics
+    implementation_mode: renderer
+    entrypoint: baseflow_separation_recession
+    new_experiment_status: active
+    mechanism_family: baseflow_recession
+    module_level: formula_constraint
+    process_role: [discrete_recession]
+    parameterization: learnable_recession_constant
+    differentiable: true
+    fidelity_scope: discrete_daily_recession_constraint_on_independently_predicted_baseflow
+    implementation_lineage:
+      canonical_module_id: phy.baseflow_separation.constraint
+    canonical_coupling:
+      module_id: cpl.physics_constraint_loss
+      residual_type: discrete_ode
+    direct_endpoints: [baseflow_recession_residual, recession_constant]
+    compatible_with:
+      architecture_family: [physics_guided]
+      coupling_strategy: [physics_constraint_loss]
+      coupling_module_ids: [cpl.physics_constraint_loss]
+      coupling_constraint_type: [consistency]
+      physics_module_type: [baseflow_separation, baseflow_recession, recession_constraint]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation]
+      interface_contract: [physics_penalty_required]
+    output_contract:
+      expected_outputs: [physics_penalty]
+    applicability:
+      suitable_conditions: [dry_period_recession_regularization]
+      required_data_conditions: [precipitation_and_physical_target_scaler]
+      known_failure_modes: [baseflow_fraction_non_identifiability, weak_dry_period_signal]
+      literature_refs: [docs/references/formula_constraints.md]
+  - module_id: phy.momentum_conservation.constraint
+    module_type: physics
+    implementation_mode: renderer
+    entrypoint: lumped_kinematic_wave_consistency_proxy
+    new_experiment_status: active
+    mechanism_family: momentum_residual
+    module_level: formula_constraint
+    process_role: [routing_consistency]
+    parameterization: learnable_wave_celerity_proxy
+    differentiable: true
+    fidelity_scope: lumped_daily_temporal_gradient_with_spatial_proxy_not_confirmed_pde
+    implementation_lineage:
+      canonical_module_id: phy.momentum_conservation.constraint
+    canonical_coupling:
+      module_id: cpl.physics_constraint_loss
+      residual_type: consistency_proxy
+    direct_endpoints: [momentum_proxy_residual, wave_celerity_proxy]
+    compatible_with:
+      architecture_family: [physics_guided]
+      coupling_strategy: [physics_constraint_loss]
+      coupling_module_ids: [cpl.physics_constraint_loss]
+      coupling_constraint_type: [consistency]
+      physics_module_type: [momentum_conservation, saint_venant_momentum, kinematic_wave_momentum]
+    data_requirements:
+      required_dynamic_variables: [prcp(mm/day)]
+      optional_dynamic_variables: [tmax(C), tmin(C), srad(W/m2), vp(Pa)]
+      required_input_roles: [precipitation]
+      interface_contract: [physics_penalty_required]
+    output_contract:
+      expected_outputs: [physics_penalty, residual_terms]
+    applicability:
+      suitable_conditions: [lumped_hydrograph_temporal_consistency]
+      required_data_conditions: [physical_target_scaler]
+      known_failure_modes: [no_spatial_gradient_observation, no_channel_geometry, no_boundary_condition_solver]
+      literature_refs: [docs/references/formula_constraints.md]
+  - module_id: phy.peak_flow_weighted.constraint
+    module_type: physics
+    implementation_mode: renderer
+    entrypoint: peak_flow_weighted_loss
+    new_experiment_status: held_objective_not_physics
+    mechanism_family: peak_flow_weighting
+    module_level: supervised_objective
+    process_role: [target_weighting]
+    parameterization: fixed_quantile_and_weight
+    differentiable: true
+    fidelity_scope: supervised_weighted_prediction_loss_not_physics_constraint
+    implementation_lineage:
+      canonical_module_id: phy.peak_flow_weighted.constraint
+    canonical_coupling:
+      module_id: cpl.physics_constraint_loss
+      residual_type: supervised_weighting
+    direct_endpoints: [peak_weighted_prediction_error]
+    compatible_with:
+      architecture_family: [physics_guided]
+      coupling_strategy: [physics_constraint_loss]
+      coupling_module_ids: [cpl.physics_constraint_loss]
+      coupling_constraint_type: [consistency]
+      physics_module_type: [peak_flow_weighted, peak_weighted_loss, extreme_flow_weighted]
+    output_contract:
+      expected_outputs: [physics_penalty]

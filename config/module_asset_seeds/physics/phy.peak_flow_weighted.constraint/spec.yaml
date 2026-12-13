@@ -1,0 +1,24 @@
+module_id: phy.peak_flow_weighted.constraint
+spec_type: formula_constraint
+constraint_family: physics_constraint_loss
+constraint_name: peak_flow_weighted_loss
+description: >
+  Applies a peak-weighted MSE between predicted and observed discharge,
+  with larger weight on the high-flow tail of the observed hydrograph.
+  A uniform MSE objective tends to under-optimise flood peaks; weighting
+  the upper quantile of flow redirects gradient pressure toward the
+  extreme/peak regime that dominates flood risk.
+
+  References:
+  - Li et al. (2024), Environmental Modelling & Software 177:106042.
+  - Man et al. (2022), Engineering 24:229-238.
+  - Peak Protection Selective Learning, Water 2026, 18(15):1832.
+required_outputs:
+  - y_hat
+  - physics_penalty
+peak_quantile: 0.9
+peak_boost: 5.0
+penalty_formulation: >
+  For each sequence, threshold = quantile(observed_y, peak_quantile);
+  weight = 1 + peak_boost * (observed_y >= threshold);
+  physics_penalty = mean(weight * (y_hat - observed_y)^2).

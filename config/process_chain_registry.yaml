@@ -1,0 +1,44 @@
+schema_version: 1
+registry_version: process-chain-registry-v1
+
+chains:
+  - chain_id: chain.gr4j_production_muskingum.v1
+    registration_version: '1.0'
+    composite_module_id: cm.gr4j_muskingum.reference
+    ordered_module_ids:
+      - cm.gr4j_production.reference
+      - cm.differentiable_muskingum.reference
+    builder_id: gr4j_production_to_muskingum_parallel_v1
+    coupling_strategies: [parallel_fusion]
+    flux_bindings:
+      - source_module_id: cm.gr4j_production.reference
+        source_port: generated_runoff
+        target_module_id: cm.differentiable_muskingum.reference
+        target_feature: generated_runoff(mm/day)
+
+  - chain_id: chain.gr4j_partition_muskingum.v1
+    registration_version: '1.0'
+    composite_module_id: cm.gr4j_muskingum.reference
+    ordered_module_ids: [cm.gr4j_production.reference, cm.differentiable_muskingum.reference]
+    builder_id: gr4j_production_partition_muskingum_v1
+    coupling_strategies: [internal_flux_allocation]
+    flux_bindings:
+      - source_module_id: cm.gr4j_production.reference
+        source_port: generated_runoff
+        via_operator: op.conservative_flux_partition
+        via_port: routed_inflow
+        target_module_id: cm.differentiable_muskingum.reference
+        target_feature: generated_runoff(mm/day)
+      - source_operator: op.conservative_flux_partition
+        source_port: direct_flow
+        target_operator: op.physical_flux_merge
+        target_port: direct_flow
+      - source_module_id: cm.differentiable_muskingum.reference
+        source_port: conceptual_prediction
+        target_operator: op.physical_flux_merge
+        target_port: routed_flow
+
+# DRYP component expansion is intentionally absent in v1. Its composite shares
+# one soil store across infiltration and unsaturated-zone calculations, whereas
+# the current standalone components each own state. Simple edge wiring would
+# therefore double-count storage and is not a valid graph expansion.

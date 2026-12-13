@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "study_id": "has_100basin_panel_v1",
+  "status": "user_confirmed_time_splits_common_inputs_fixed_priestley_taylor_pet_and_no_observed_runoff_input_runtime_integration_pending",
+  "training_launch_ready": false,
+  "common_input_rules_confirmed_on": "2026-10-28",
+  "date_bounds_inclusive": true,
+  "periods": {
+    "training": {"start": "1990-10-01", "end": "1997-09-30"},
+    "validation": {"start": "1997-10-01", "end": "1999-09-30"},
+    "independent_test": {"start": "1999-10-01", "end": "2009-09-30"}
+  },
+  "period_roles": {
+    "training": ["model_parameter_learning", "fit_training_data_statistics"],
+    "validation": ["hyperparameter_selection", "architecture_and_checkpoint_selection", "early_stopping"],
+    "independent_test": ["evaluate_after_settings_and_final_models_are_fixed"]
+  },
+  "common_inputs": {
+    "status": "user_confirmed",
+    "scope": "all_main_methods_source_collection_experience_levels_and_confirmed_auxiliary_control",
+    "time_step": "daily",
+    "meteorological_source": "native_CAMELS_US_Daymet",
+    "observed_runoff_source": "native_CAMELS_US_USGS",
+    "same_available_information_across_methods": true,
+    "require_every_model_to_consume_every_available_attribute": false,
+    "model_specific_use_and_necessary_internal_transforms_allowed": true,
+    "available_dynamic_variables": [
+      {"name": "precipitation", "source_field": "prcp(mm/day)", "source_units": "mm/day"},
+      {"name": "maximum_air_temperature", "source_field": "tmax(C)", "source_units": "degC"},
+      {"name": "minimum_air_temperature", "source_field": "tmin(C)", "source_units": "degC"},
+      {"name": "shortwave_radiation", "source_field": "srad(W/m2)", "source_units": "W/m2", "time_basis_and_interface_conversion": "must_be_explicitly_fixed_before_formal_runs"},
+      {"name": "vapour_pressure", "source_field": "vp(Pa)", "source_units": "Pa"},
+      {"name": "potential_evapotranspiration", "source": "shared_deterministic_derivation", "units": "mm/day", "calculation_method": "Priestley-Taylor", "alpha": 1.26}
+    ],
+    "derived_variable_rules": {
+      "same_algorithm_and_parameters_for_the_same_derived_variable": true,
+      "compute_mean_temperature_from_shared_minimum_and_maximum_temperature": true,
+      "record_input_sources_units_temporal_basis_and_transformation_version": true,
+      "potential_evapotranspiration_formula_and_parameters": "user_confirmed_fixed_Priestley_Taylor_alpha_1_26"
+    },
+    "static_attributes": {
+      "shared_source_table": true,
+      "available_categories": ["terrain", "soil", "geology", "vegetation"],
+      "exact_field_list_and_encoding": null,
+      "fit_meteorological_or_runoff_derived_statistics_on_training_period_only": true,
+      "automatically_admit_public_long_term_climate_stratification_fields_as_training_period_predictors": false
+    }
+  },
+  "potential_evapotranspiration": {
+    "status": "user_confirmed",
+    "confirmed_on": "2026-10-28",
+    "method": "Priestley-Taylor",
+    "alpha": 1.26,
+    "units": "mm/day",
+    "scope": "all_source_target_and_development_basins_all_periods_and_methods_requiring_PET",
+    "precompute_and_freeze": true,
+    "same_frozen_series_across_methods_and_experience_levels": true,
+    "calibrate_against_observed_runoff": false,
+    "allow_basin_or_method_specific_alpha": false,
+    "allow_runtime_formula_fallback": false,
+    "missing_or_invalid_input_action": "report_data_error_and_block_affected_task_until_resolved_without_silent_substitution",
+    "radiation_input": {
+      "source_field": "srad(W/m2)",
+      "time_basis": "daylight_period_mean",
+      "daylength_field": "dayl(s)",
+      "daily_shortwave_energy_MJ_m2_day": "srad(W/m2) * dayl(s) / 1000000"
+    },
+    "existing_formula_reference": "scripts/analysis/camels_forcing_check/prepare_data.py::derive_daymet",
+    "reuse_scope": "calculation_function_only_not_the_old_study_data_or_target_pipeline",
+    "provenance_requires": ["actual_method", "alpha", "source_inputs", "units", "radiation_time_basis", "formula_version", "frozen_output_checksums"],
+    "legacy_FAO_PENMAN_MONTEITH_field_name_is_interface_alias_only": true,
+    "interpretation": "shared_uncalibrated_meteorological_demand_estimate_not_observed_actual_evapotranspiration_or_a_claim_of_optimality_for_every_climate",
+    "runtime_binding_status": "preparer_and_opt_in_no_fallback_guard_implemented_native_panel_data_and_formal_runner_binding_pending",
+    "preparation_entrypoint": "scripts/analysis/has_first_wave/prepare_data.py",
+    "strict_runtime_environment": {"HAS_REQUIRE_PRECOMPUTED_PET": "1"},
+    "strict_runtime_note": "The preparation package development probe enables this guard. Formal workers still need explicit binding."
+  },
+  "observed_runoff_input_boundary": {
+    "status": "user_confirmed",
+    "use_same_day_observed_runoff_as_model_input": false,
+    "use_lagged_observed_runoff_as_model_input": false,
+    "use_observed_runoff_for_model_state_updates_during_validation_or_test": false,
+    "allow_model_generated_hydrological_state_continuation": true,
+    "training_observed_runoff_role": "supervised_parameter_learning_and_training_period_statistics",
+    "validation_observed_runoff_role": "selection_tuning_and_early_stopping",
+    "test_observed_runoff_role": "evaluation_after_models_and_research_choices_are_fixed"
+  },
+  "scientific_task": {
+    "setting": "daily_rainfall_runoff_simulation_and_temporal_generalization_given_meteorological_forcing",
+    "operational_lead_time_flood_forecast_with_unknown_future_weather": false,
+    "retain_target_training_discharge_use_in_method_description": true
+  },
+  "normalization": {
+    "applies_to": ["dynamic_inputs", "streamflow"],
+    "fit_period": "training",
+    "reuse_training_statistics_for_validation_and_test": true,
+    "refit_on_validation_or_test": false,
+    "include_pre_training_warmup_in_statistics": false
+  },
+  "data_scope": {
+    "single_basin_target_model": "own_target_basin_training_data",
+    "regional_model": "training_data_from_all_100_target_basins_only",
+    "include_source_basins_in_regional_training_or_fitted_statistics": false,
+    "source_collection": "own_source_basin_training_and_validation_periods"
+  },
+  "streamflow_response_features": {
+    "compute_from_training_period_only": true
+  },
+  "pre_training_warmup": {
+    "allow_inputs_for_model_state_initialization": true,
+    "include_in_training_period_statistics": false,
+    "include_as_training_targets_in_loss": false,
+    "include_as_scored_evaluation_samples": false,
+    "duration_days": null
+  },
+  "scope_note": "Previously frozen public long-term climate strata remain descriptive metadata; they are not reclassified as training-period statistics by this policy.",
+  "pending_data_details": [
+    "source_unit_and_radiation_time_basis_to_model_interface_mapping",
+    "exact_static_attribute_fields_encodings_and_training_period_statistics",
+    "fixed_priestley_taylor_pet_precomputation_freezing_and_no_fallback_runtime_binding",
+    "missing_data_and_scoring_masks",
+    "sequence_lengths_and_warmup_durations",
+    "basin_representation_transform_fitting_and_freezing"
+  ],
+  "runtime_binding_status": "native_training_view_preparer_implemented_actual_panel_data_attributes_and_formal_pipeline_binding_pending"
+}

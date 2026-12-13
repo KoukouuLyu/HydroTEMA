@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "study_id": "has_100basin_panel_v1",
+  "policy_id": "nearest_source_rank_quota_v1",
+  "status": "user_confirmed_runtime_integration_pending",
+  "training_launch_ready": false,
+  "scope": ["main_has", "nonzero_source_count_ablation"],
+  "filter_allowed_source_list_before_ranking": true,
+  "source_rank_metric": "existing_standardized_14d_basin_distance",
+  "source_rank_direction": "ascending",
+  "rank_quotas": [4, 4, 3, 3, 2, 2, 1, 1],
+  "top_k": 20,
+  "max_per_basin": 4,
+  "within_source_case_order": "preserve_existing_distance_and_canonical_hash_order",
+  "additional_performance_based_case_selection": false,
+  "shortfall_policy": {
+    "fill_from_remaining_eligible_cases": true,
+    "order": "existing_ascending_distance_and_canonical_hash",
+    "respect_allowed_sources": true,
+    "respect_top_k_and_max_per_basin": true,
+    "allow_duplicate_cases": false,
+    "if_total_available_is_insufficient": "return_available_cases_and_record_shortfall"
+  },
+  "zero_source_policy": "external_history_disabled_no_retrieval",
+  "changes_raw_storage_or_admission": false,
+  "runtime_binding_status": "declaration_only_existing_query_still_uses_nearest_first_per_source_cap"
+}

@@ -1,0 +1,17 @@
+module_id: cm.shm.reference
+spec_type: conceptual_branch
+entrypoint: shm_conceptual_branch
+implementation_owner: hydroautoscientist
+parameterization_scope: per_time_step
+dynamic_parameter_names: [dd, f_thr, sumax, beta, perc, kf, ki, kb]
+required_outputs:
+  - conceptual_state
+  - base_flow
+  - conceptual_prediction
+  - conceptual_parameters
+references:
+  - https://neuralhydrology.readthedocs.io/
+  - https://doi.org/10.5194/hess-24-4389-2020
+notes:
+  - Independent local PyTorch implementation; it does not call NH HybridModel or NH SHM at runtime.
+  - Physical inputs are resolved by name rather than positional concatenation.

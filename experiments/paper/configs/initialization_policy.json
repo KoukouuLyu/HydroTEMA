@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "study_id": "has_100basin_panel_v1",
+  "status": "user_confirmed_independent_method_and_experience_level_starts_runtime_integration_pending",
+  "training_launch_ready": false,
+  "method_start": {
+    "require_a_common_initial_model": false,
+    "require_shared_initial_model_training": false,
+    "reuse_initial_design_cache_across_comparison_tasks": false,
+    "reuse_trained_common_start_checkpoint_across_comparison_tasks": false,
+    "has_first_design_may_use_authorized_source_experience": true,
+    "random_first_candidate": "random_module_connections_and_active_training_configuration",
+    "bohb_first_candidates": "predeclared_method_initialization_rules",
+    "fixed_architecture_baselines": "independent_training_under_their_declared_method_configuration"
+  },
+  "experience_levels": {
+    "source_counts": [0, 20, 40, 60, 80, 100],
+    "fresh_task_per_target_and_level": true,
+    "same_workflow_seed": 91611,
+    "inherit_trained_model_from_another_level": false,
+    "inherit_search_progress_or_task_local_feedback_from_another_level": false,
+    "require_identical_first_candidate_across_levels": false,
+    "vary_only_authorized_source_experience_scope_in_the_experimental_protocol": true,
+    "same_seed_guarantees_identical_generated_candidates": false
+  },
+  "within_task": {
+    "preserve_method_specific_short_training_extension_and_continuation": true,
+    "count_all_training_and_validation_against_the_existing_task_budget": true,
+    "resume_after_interruption_with_original_task_seed_and_consumed_budget": true
+  },
+  "cost_accounting": {
+    "budget_policy": "budget_policy.json",
+    "count_first_candidate_training_and_validation": true,
+    "free_initial_model_training_outside_the_budget": false,
+    "report_llm_calls_and_waiting_separately_under_existing_budget_policy": true
+  },
+  "previously_authorized_result_reuse": {
+    "main_has_result_may_fill_matching_100_source_experience_cell": true,
+    "requires_identical_target_seed_code_data_memory_budget_and_selection_protocol": true,
+    "reuse_scope": "one_identical_completed_task_result_not_initialization_of_a_different_task",
+    "additional_cross_level_result_inheritance": false
+  },
+  "pending_details": [
+    "method_specific_initialization_configuration_and_runtime_binding",
+    "bohb_initial_random_configuration_count_under_the_final_budget",
+    "verification_of_fresh_task_state_and_initial_training_cost_accounting"
+  ],
+  "runtime_binding_status": "declaration_only_formal_task_templates_and_runners_not_integrated"
+}

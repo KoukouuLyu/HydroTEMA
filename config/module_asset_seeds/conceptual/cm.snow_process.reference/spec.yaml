@@ -1,0 +1,30 @@
+module_id: cm.snow_process.reference
+module_type: conceptual
+entrypoint: snow_process_conceptual_branch
+mechanisms:
+  - temperature_index_snow_accumulation
+  - degree_day_snowmelt
+  - radiation_modulated_melt_factor
+state_variables:
+  - snow_water_equivalent
+  - snowmelt
+  - snowfall
+  - rainfall
+  - liquid_input
+references:
+  - docs/references/snow_modules.md
+outputs:
+  - conceptual_state
+  - base_flow
+  - conceptual_prediction
+time_scale: daily
+units:
+  water_and_fluxes: mm
+  temperature: degC
+  radiation: W/m2
+parameters:
+  t_snow_degC: [-5.0, 2.0]
+  t_rain_degC: [-1.0, 5.0]
+  degree_day_factor_mm_per_degC_day: [0.1, 10.0]
+  melt_base_temperature_degC: [-3.0, 3.0]
+  radiation_reference_W_m2: [10.0, 500.0]

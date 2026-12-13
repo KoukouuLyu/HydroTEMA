@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "study_id": "has_100basin_panel_v1",
+  "status": "user_confirmed_method_specific_staging_shared_candidate_cap_and_ordinary_early_stopping_runtime_pending",
+  "training_launch_ready": false,
+  "budget_policy": "budget_policy.json",
+  "final_model_eligibility_policy": "model_selection_policy.json#candidate_eligibility",
+  "same_space_comparison": {
+    "methods": ["HAS", "BOHB", "random_search"],
+    "same_total_training_and_validation_budget": true,
+    "same_single_candidate_training_cap": true,
+    "same_ordinary_early_stopping_rules": true,
+    "require_identical_epochs_for_every_candidate": false,
+    "require_identical_candidate_counts": false,
+    "freeze_numeric_rules_before_formal_runs": true,
+    "single_candidate_training_cap": null
+  },
+  "method_allocation": {
+    "HAS": {
+      "preserve_short_training_potential_assessment_and_continuation": true,
+      "preserve_method_specific_stage_screening": true
+    },
+    "BOHB": {
+      "preserve_predeclared_multistage_screening_and_promotion": true,
+      "require_same_promotion_rule_as_HAS": false
+    },
+    "random_search": {
+      "training_mode": "conventional_training_with_ordinary_early_stopping",
+      "next_configuration_after_current_attempt_ends": true,
+      "cross_candidate_rank_based_early_elimination": false,
+      "use_HAS_potential_estimator_to_allocate_training": false,
+      "structure_and_training_configuration_sampling_policy": "random_search_policy.json"
+    },
+    "single_basin_LSTM": {
+      "training_mode": "conventional_training_and_ordinary_early_stopping_per_tuning_configuration"
+    },
+    "regional_baselines": {
+      "training_mode": "predeclared_method_specific_training_plans",
+      "budget_reference": "budget_policy.json#regional_budget",
+      "force_single_basin_stage_schedule": false,
+      "exact_training_and_early_completion_settings": null
+    }
+  },
+  "ordinary_early_stopping": {
+    "monitor": "own_basin_validation_NSE",
+    "direction": "maximize",
+    "require_minimum_training_before_plateau_stop": true,
+    "stop_after_predefined_validation_checks_without_improvement": true,
+    "retain_best_validated_saved_model_version": true,
+    "preserve_history_across_same_configuration_continuations": true,
+    "minimum_training_amount": null,
+    "patience_validation_checks": null,
+    "minimum_improvement": null,
+    "validation_schedule": null,
+    "equivalent_to_method_specific_stage_elimination": false
+  },
+  "accounting_and_cutoff": {
+    "include_short_training_promotion_continuation_and_validation": true,
+    "include_consumed_compute_of_failed_and_incomplete_attempts": true,
+    "reset_consumed_budget_on_stage_promotion": false,
+    "total_task_budget_takes_precedence_over_candidate_cap_or_early_stop_floor": true,
+    "add_budget_to_finish_last_candidate": false,
+    "finalization_policy": "budget_policy.json#budget_finalization"
+  },
+  "scope": {
+    "defines_training_allocation_and_ordinary_early_stopping_principles": true,
+    "defines_final_model_eligibility": false,
+    "changes_experience_storage_or_admission": false
+  },
+  "pending_details": [
+    "numeric_candidate_training_cap_and_resource_definition",
+    "minimum_training_patience_improvement_threshold_and_validation_cadence",
+    "method_specific_stage_budgets_and_promotion_settings",
+    "regional_training_plans_and_early_completion_settings",
+    "shared_rules_binding_and_continuation_accounting_checks"
+  ],
+  "runtime_binding_status": "declaration_only_formal_shared_caps_and_early_stopping_not_integrated"
+}

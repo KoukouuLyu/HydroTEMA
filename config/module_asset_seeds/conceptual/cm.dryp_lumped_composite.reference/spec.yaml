@@ -1,0 +1,32 @@
+module_id: cm.dryp_lumped_composite.reference
+spec_type: process_composite
+process_chain:
+  - cm.dryp_infiltration.reference
+  - cm.dryp_unsaturated_zone.reference
+  - cm.dryp_ephemeral_channel.reference
+flux_edges:
+  - source: precipitation
+    target: cm.dryp_infiltration.reference
+  - source: cm.dryp_infiltration.reference.infiltration
+    target: cm.dryp_unsaturated_zone.reference.infiltration(mm/day)
+  - source: infiltration_excess_runoff_plus_soil_excess_runoff
+    target: cm.dryp_ephemeral_channel.reference.generated_runoff(mm/day)
+fidelity_scope: clean_room_lumped_daily_dryp_derived_process_composite
+time_scale: daily
+units:
+  storage_and_fluxes: mm
+  discharge_rate: mm/day
+parameters:
+  saturated_conductivity_ratio: [0.05, 20.0]
+  reference_kdt_per_day: [0.05, 5.0]
+  field_capacity_mm: [20.0, 700.0]
+  total_capacity_mm: [30.0, 1000.0]
+  evapotranspiration_shape: [0.5, 3.0]
+  residence_time_days: [0.1, 60.0]
+  transmission_loss_fraction: [0.0, 0.95]
+  cumulative_loss_capacity_mm: [0.0, 500.0]
+  focused_recharge_fraction: [0.0, 1.0]
+notes:
+  - The infiltration and unsaturated-zone processes share one soil-water store.
+  - Channel transmission loss is reported as recharge and is not fed back to the soil store in v1.
+  - This is not a full or spatially distributed DRYP reproduction.

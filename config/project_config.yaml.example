@@ -1,0 +1,11 @@
+llm:
+  provider: deepseek
+  model: DeepSeek-V4.1-Flash-1017
+  timeout: 1800
+  providers:
+    deepseek:
+      base_url: https://api.deepseek.com
+      api_key: ${DEEPSEEK_API_KEY}
+    openai_compatible:
+      base_url: ${LLM_BASE_URL}
+      api_key: ${LLM_API_KEY}

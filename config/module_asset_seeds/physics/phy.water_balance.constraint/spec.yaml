@@ -1,0 +1,23 @@
+module_id: phy.water_balance.constraint
+spec_type: formula_constraint
+constraint_family: physics_constraint_loss
+constraint_name: water_balance_conservation
+description: >
+  Sequence-window water-partition constraint. It penalises the mean residual
+  precipitation - evapotranspiration_proxy - runoff over the full input
+  sequence and assumes terminal storage change is small. It is not a
+  pointwise daily conservation equation.
+required_dynamic_variables:
+  - prcp(mm/day)
+optional_dynamic_variables:
+  - tmax(C)
+  - tmin(C)
+  - srad(W/m2)
+  - vp(Pa)
+required_outputs:
+  - y_hat
+  - physics_penalty
+proxy_terms:
+  - evapotranspiration_from_meteorology
+assumptions:
+  - terminal_storage_change_is_small_over_the_sequence_window

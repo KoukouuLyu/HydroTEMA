@@ -1,0 +1,21 @@
+# Preserved declared v10 scientific dependencies for the HAS-only revision.
+# Install torch==2.13.0+cu126 separately from the official cu126 wheel index.
+numpy==2.2.6
+pandas==2.3.3
+xarray==2025.6.1
+scipy==1.15.3
+netCDF4==1.7.4
+h5netcdf==1.8.1
+h5py==3.16.0
+numba==0.67.0
+matplotlib==3.10.9
+tensorboard==2.21.0
+tqdm==4.70.0
+ruamel.yaml==0.19.1
+pydantic==2.13.4
+httpx==0.28.1
+rich==15.0.0
+click==8.5.0
+scikit-learn==1.7.2
+pytest==9.1.1
+pytest-asyncio==1.4.0

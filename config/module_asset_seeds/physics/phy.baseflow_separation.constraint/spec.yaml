@@ -1,0 +1,36 @@
+module_id: phy.baseflow_separation.constraint
+spec_type: formula_constraint
+constraint_family: physics_constraint_loss
+constraint_name: baseflow_separation_recession
+description: >
+  Uses an independent neural baseflow-fraction head and penalises deviations
+  from dry-period exponential recession Qb(t+1) ≈ Qb(t) * exp(-1/K).
+  Baseflow is bounded by total flow through the predicted fraction; it is not
+  constructed using the recurrence that the penalty tests.
+
+  Reference: Wang et al. (2024) "A novel deep learning rainfall-runoff
+  model based on Transformer combined with base flow separation",
+  Hydrology Research 55(5), 576-594.
+
+required_dynamic_variables:
+  - prcp(mm/day)
+optional_dynamic_variables:
+  - tmax(C)
+  - tmin(C)
+  - srad(W/m2)
+  - vp(Pa)
+required_outputs:
+  - y_hat
+  - physics_penalty
+recession_constant_range:
+  min: 2.0
+  max: 120.0
+  description: "Baseflow recession constant K (days). Typical range for
+    groundwater-dominated catchments is 20-100 days; flashy catchments 2-20 days."
+proxy_terms:
+  - independent_neural_baseflow_fraction
+  - dry_period_precipitation_weight
+penalty_formulation: >
+  The independently predicted baseflow component is compared to the
+  theoretical recession factor exp(-1/K). K is bounded to 2-120 days and the
+  mean squared recurrence error is smoothly weighted toward dry periods.

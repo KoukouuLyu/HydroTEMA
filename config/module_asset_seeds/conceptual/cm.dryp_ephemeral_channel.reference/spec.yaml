@@ -1,0 +1,16 @@
+module_id: cm.dryp_ephemeral_channel.reference
+spec_type: process_component
+source_equations: [DRYP_2021_eq_18, DRYP_2021_eq_19, DRYP_2021_eq_20]
+fidelity_scope: clean_room_lumped_daily_channel_mass_balance_derivation
+time_scale: daily
+units:
+  storage_and_fluxes: mm
+  residence_time: day
+parameters:
+  residence_time_days: [0.1, 60.0]
+  transmission_loss_fraction: [0.0, 0.95]
+  cumulative_loss_capacity_mm: [0.0, 500.0]
+  focused_recharge_fraction: [0.0, 1.0]
+notes:
+  - Replaces DRYP grid geometry and water-table capacity with a bounded lumped loss capacity.
+  - Not a full DRYP reproduction.

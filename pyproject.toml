@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hydroautoscientist"
+version = "0.1.0"
+description = "HydroTEMA research code for hydrological architecture search"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    { name = "HydroTEMA contributors" }
+]
+keywords = ["hydrology", "machine-learning", "ai-scientist", "physics-guided"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "click>=8.0",
+    "httpx>=0.24",
+    "pydantic>=2.0",
+    "ruamel.yaml>=0.18",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+study = ["xarray", "pandas", "h5py", "h5netcdf", "scipy", "scikit-learn", "matplotlib", "tensorboard", "tqdm", "numba"]
+bohb = ["ConfigSpace==1.2.0", "hpbandster==0.7.4"]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+has = "hydroautoscientist.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hydroautoscientist"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src", "vendor"]

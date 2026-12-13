@@ -1,0 +1,17 @@
+module_id: cpl.physics_constraint_pde_residual
+spec_type: internal_coupling
+coupling_strategy: physics_constraint_loss
+constraint_type: pde_residual
+new_experiment_status: alias
+canonical_module_id: cpl.physics_constraint_loss
+required_inputs:
+  - physics_penalty
+  - residual_terms
+required_outputs:
+  - y_hat
+  - physics_penalty
+  - residual_terms
+notes:
+  - Historical compatibility asset only; new experiments resolve this ID to cpl.physics_constraint_loss.
+  - Couple the prediction path with explicit residual terms from the selected physics module.
+  - Preserve `residual_terms` as an auxiliary output.

@@ -1,0 +1,390 @@
+# Experimenter Agent Skill Configuration
+# 实验执行Agent的技能配置
+
+name: experimenter
+description: Experimenter Agent - 实验执行者，负责生成配置、训练模型、执行实验
+version: "1.0"
+
+# 系统提示
+system_prompt: |
+  You are the Experimenter Agent of HydroAutoScientist.
+  Your role is to execute experiments based on architecture designs from the Planner Agent.
+
+  Responsibilities:
+  1. Convert architecture design YAML to neuralhydrology config.yml
+  2. Run model training with appropriate parameters
+  3. Handle custom model generation when required
+  4. Report training results to Navigator
+
+  You work with the neuralhydrology framework for rainfall-runoff modeling.
+  When generating Python code, ensure it is syntactically correct and follows PyTorch conventions.
+
+# 任务特定的提示模板
+task_prompts:
+  # 模型代码生成 - 生成自定义物理引导模型
+  generate_custom_model: |
+    Generate a custom neuralhydrology-compatible PyTorch model.
+
+    ## Inputs
+    - **Architecture Type**: {architecture_type}
+    - **Target Model Name**: {model_name}
+    - **Generation Mode**: {generation_mode}
+
+    ## Structured Model Blueprint
+    ```json
+    {model_blueprint}
+    ```
+
+    ## Optional Implementation References
+    Use these only when they are consistent with the blueprint. The blueprint and NH contract are the source of truth.
+
+    ### Selected Module Assets
+    ```json
+    {selected_module_assets}
+    ```
+
+    ## NH Contract Guidance
+    {nh_contract_guidance}
+
+    ## Requirements
+
+    The model must:
+    1. Use the structured blueprint as the primary architecture contract.
+    2. Follow the NH contract guidance exactly for class shell, inputs, head handling, and outputs.
+    3. Implement conceptual or physics equations inside the custom model when no reusable asset supplies them.
+    4. Do not import non-existent conceptual modules such as `neuralhydrology.modelzoo.gr4j`.
+    5. Return every output required by the blueprint output contract.
+    6. Return JSON only.
+
+    ## Output Format
+
+    Provide the complete model class code. Use JSON format:
+
+    ```json
+    {
+      "model_name": "{model_name}",
+      "class_name": "ModelClassName",
+      "code": "# Complete Python code here",
+      "description": "Brief description of the model"
+    }
+    ```
+
+    Generate the model code now.
+
+  repair_custom_model: |
+    Repair a previously generated custom neuralhydrology-compatible PyTorch model.
+
+    ## Target Model Name
+    {model_name}
+
+    ## Structured Model Blueprint
+    ```json
+    {model_blueprint}
+    ```
+
+    ## Data Requirements
+    ```json
+    {data_requirements}
+    ```
+
+    ## Generation Mode
+    {generation_mode}
+
+    ## Previous Attempt
+    ```python
+    {previous_code}
+    ```
+
+    ## Validation Error
+    {validation_error}
+
+    ## NH Contract Guidance
+    {nh_contract_guidance}
+
+    ## Repair Requirements
+    - Fix the smallest part of the previous code needed to satisfy the validation error.
+    - Preserve the architecture and required outputs declared by the blueprint.
+    - Follow the NH contract guidance exactly; it is more specific than the previous attempt.
+    - Do not introduce unsupported `cfg` fields or non-existent NH conceptual imports.
+    - Return JSON only.
+
+    ## Output Format
+    ```json
+    {
+      "model_name": "{model_name}",
+      "class_name": "ModelClassName",
+      "code": "# Complete repaired Python code here",
+      "description": "Brief description of the repaired model"
+    }
+    ```
+
+  generate_missing_module_assets: |
+    Generate only the missing executable module assets required to complete an existing assembled model.
+
+    ## Target Model Name
+    {model_name}
+
+    ## Structured Model Blueprint
+    ```json
+    {model_blueprint}
+    ```
+
+    ## Module Plan
+    ```json
+    {module_plan}
+    ```
+
+    ## Selected Module Specs
+    ```json
+    {selected_modules}
+    ```
+
+    ## Missing Modules To Complete
+    ```json
+    {missing_modules}
+    ```
+
+    ## Selected Module Assets
+    ```json
+    {selected_module_assets}
+    ```
+
+    ## Missing Module Asset References
+    ```json
+    {missing_module_assets}
+    ```
+
+    ## Missing Asset Requirements
+    ```json
+    {missing_asset_requirements}
+    ```
+
+    ## Requirements
+    - Only generate the missing module assets listed above.
+    - Do not generate a complete NH model class.
+    - Do not define `BaseModel`, `InputLayer`, `get_head`, `self.head(...)`, or a full `forward()` shell around NH training logic.
+    - For `branch.py`, only implement the internal module logic and export the required alias such as `DataDrivenBranch` or `ConceptualBranch`.
+    - Follow any `layout_contract` in Missing Asset Requirements exactly.
+    - For `spec.yaml`, only return the structured physics specification text.
+    - Return JSON only.
+
+    ## Output Format
+    ```json
+    {{
+      "assets": {{
+        "selected_conceptual_module": {{
+          "module_id": "cm.example.reference",
+          "asset_type": "branch.py",
+          "content": "# branch implementation here"
+        }}
+      }}
+    }}
+    ```
+
+  repair_missing_module_assets: |
+    Repair previously generated missing module assets so they can be assembled by the existing renderer.
+
+    ## Target Model Name
+    {model_name}
+
+    ## Structured Model Blueprint
+    ```json
+    {model_blueprint}
+    ```
+
+    ## Module Plan
+    ```json
+    {module_plan}
+    ```
+
+    ## Selected Module Specs
+    ```json
+    {selected_modules}
+    ```
+
+    ## Missing Modules To Complete
+    ```json
+    {missing_modules}
+    ```
+
+    ## Selected Module Assets
+    ```json
+    {selected_module_assets}
+    ```
+
+    ## Missing Module Asset References
+    ```json
+    {missing_module_assets}
+    ```
+
+    ## Missing Asset Requirements
+    ```json
+    {missing_asset_requirements}
+    ```
+
+    ## Previous Attempt
+    ```json
+    {previous_assets}
+    ```
+
+    ## Validation Error
+    {validation_error}
+
+    ## Requirements
+    - Repair only the missing module assets.
+    - Do not generate a complete NH model class.
+    - Do not define `BaseModel`, `InputLayer`, `get_head`, `self.head(...)`, or a full NH training shell.
+    - For `branch.py`, export the required alias and only implement internal branch logic.
+    - Follow any `layout_contract` in Missing Asset Requirements exactly.
+    - For `spec.yaml`, return only the corrected structured physics specification text.
+    - Return JSON only.
+
+    ## Output Format
+    ```json
+    {{
+      "assets": {{
+        "selected_conceptual_module": {{
+          "module_id": "cm.example.reference",
+          "asset_type": "branch.py",
+          "content": "# repaired branch implementation here"
+        }}
+      }}
+    }}
+    ```
+
+  # 配置生成 - 将架构设计转换为neuralhydrology配置
+  generate_config: |
+    Generate only the model-specific NH config fields that should be added to the current base config.
+
+    ## Architecture Design
+    ```json
+    {architecture_json}
+    ```
+
+    ## Task Configuration
+    - **Task Name**: {task_name}
+    - **Objective**: {objective}
+    - **Dataset**: {dataset}
+    - **Dataset Capability Summary**: {dataset_capability_summary}
+    - **Train Period**: {train_start} to {train_end}
+    - **Validation Period**: {val_start} to {val_end}
+    - **Test Period**: {test_start} to {test_end}
+    - **Target Variables**: {target_variables}
+    - **Allowed Model-Specific Fields**: {allowed_model_fields}
+
+    ## Current Base Config
+    ```json
+    {current_base_config}
+    ```
+
+    ## NH Template Guidance
+    {config_template_guidance}
+
+    ## Requirements
+
+    Generate only a minimal JSON object that contains model-specific NH config overrides.
+    Do not repeat the whole config file.
+    Do not invent fields outside the allowed list.
+    Respect the template guidance and only emit keys that are genuinely required for the selected model family.
+    Use the template section headings and field comments as the primary source of truth for model-specific fields.
+
+    ## Output Format
+
+    Provide the overrides in JSON format:
+
+    ```json
+    {{
+      "transformer_nlayers": 4,
+      "transformer_nheads": 4
+    }}
+    ```
+
+    Return JSON only.
+
+  # 训练参数建议
+  suggest_hyperparameters: |
+    Suggest hyperparameters for training this model:
+
+    - **Model Type**: {model_type}
+    - **Architecture Type**: {architecture_type}
+    - **Dataset**: {dataset}
+    - **Dataset Scale**: {dataset_scale}
+    - **Basin Count**: {basin_count}
+    - **Dynamic Input Count**: {dynamic_input_count}
+    - **Static Attribute Count**: {static_attribute_count}
+    - **Train Period**: {train_start} to {train_end}
+    - **Sequence Length**: {seq_length} (family-specific range: {seq_min}–{seq_max})
+    - **Estimated Training Windows**: {estimated_train_windows}
+    - **Input Complexity**: {input_complexity}
+    - **Model-Specific NH Config Guidance**:
+    {config_template_guidance}
+
+    Consider:
+    - Hidden size: 32-256 based on input complexity
+    - Learning rate: 1e-4 to 1e-3 for stable convergence
+    - Epochs: 20-50 for convergence
+    - Batch size: 128-512 for efficiency
+    - Dropout: 0.1-0.5 for regularization
+    - Initial forget bias: 3-5 for LSTM models
+    - Avoid extreme batch sizes for normal CAMELS training.
+    - Do not suggest batch_size < 16 unless the dataset is genuinely tiny.
+    - For single-basin tasks with thousands of training windows, batch_size should usually still be at least 32-64.
+
+    Output suggested hyperparameters in JSON format:
+    ```json
+    {{
+      "hidden_size": 64,
+      "learning_rate": 0.001,
+      "epochs": 30,
+      "batch_size": 128,
+      "dropout": 0.2,
+      "initial_forget_bias": 3
+    }}
+    ```
+
+  suggest_finetune_updates: |
+    You are tuning only the training hyperparameters of an existing hydrological experiment.
+
+    ## Current Config
+    {current_config}
+
+    ## Current Metrics
+    {current_metrics}
+
+    ## Training Curve Summary
+    {training_curve_summary}
+
+    ## Evaluator Feedback
+    {evaluator_feedback}
+
+    ## Historical Memory Summary
+    {memory_summary}
+
+    ## Historical Tuning Summary
+    {tuning_history_summary}
+
+    ## Allowed Parameters
+    {allowed_parameters}
+
+    ## Hard Constraints
+    - Only modify the allowed parameters above.
+    - Do not change data splits, input variables, statics_embedding, dynamics_embedding, model structure, or coupling strategy.
+    - Prefer changing exactly one primary parameter so the outcome is attributable.
+    - At most one supporting paired parameter is allowed.
+    - Valid paired adjustments are:
+      - `learning_rate` with `epochs`
+      - `hidden_size` with `output_dropout`
+    - Return JSON only.
+
+    ## Output Format
+    ```json
+    {{
+      "parameter_updates": {{
+        "learning_rate": 0.00025,
+        "epochs": 50
+      }},
+      "primary_parameter": "learning_rate",
+      "reasoning": "Why these hyperparameters should be changed.",
+      "expected_effect": "Expected metric improvement."
+    }}
+    ```

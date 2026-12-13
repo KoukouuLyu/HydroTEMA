@@ -1,0 +1,14 @@
+module_id: cpl.physics_constraint_loss
+spec_type: internal_coupling
+coupling_strategy: physics_constraint_loss
+required_inputs:
+  - physics_penalty
+required_outputs:
+  - y_hat
+  - physics_penalty
+optional_outputs:
+  - residual_terms
+notes:
+  - Dispatch conservation, discrete-ODE, consistency, or PDE residual formulas through one soft-constraint interface.
+  - PDE residual is a formula residual type, not a separate coupling strategy.
+  - Keep the penalty explicit and do not redesign the backbone when only the constraint block is missing.

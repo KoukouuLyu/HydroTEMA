@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "memory_binding_ready",
+  "training_started": false,
+  "path_base": "binding_file_parent",
+  "protocol": {
+    "historical_memory_mode": "disabled",
+    "memory_scope": "task_local",
+    "history_snapshot_id": "",
+    "memory_snapshot_path": "",
+    "intervention_snapshot_id": "",
+    "intervention_snapshot_path": "",
+    "memory_applicability": {},
+    "memory_top_k": 20,
+    "memory_max_per_basin": 4,
+    "memory_source_selection": {
+      "schema_version": 1,
+      "selection_id": "order_1_sources_000",
+      "source_basin_ids": [],
+      "source_count": 0,
+      "source_list_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

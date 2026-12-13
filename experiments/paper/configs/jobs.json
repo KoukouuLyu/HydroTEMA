@@ -1,0 +1,2607 @@
+{
+  "revision": "v11",
+  "jobs": [
+    {
+      "id": "v11__HAS_zero__camels_07362587__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_07362587",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_07362587__seed91611",
+      "original_job_id": "HAS_zero__camels_07362587__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_07362587__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_07362587",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_07362587__seed91611",
+      "original_job_id": "HAS_020__camels_07362587__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_07362587__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_07362587",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_07362587__seed91611",
+      "original_job_id": "HAS_040__camels_07362587__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_07362587__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_07362587",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_07362587__seed91611",
+      "original_job_id": "HAS_060__camels_07362587__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_07362587__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_07362587",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_07362587__seed91611",
+      "original_job_id": "HAS_080__camels_07362587__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07362587__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07362587",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07362587__seed91611",
+      "original_job_id": "HAS_100__camels_07362587__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_03366500__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_03366500",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_03366500__seed91611",
+      "original_job_id": "HAS_zero__camels_03366500__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_03366500__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_03366500",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_03366500__seed91611",
+      "original_job_id": "HAS_020__camels_03366500__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_03366500__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_03366500",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_03366500__seed91611",
+      "original_job_id": "HAS_040__camels_03366500__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_03366500__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_03366500",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_03366500__seed91611",
+      "original_job_id": "HAS_060__camels_03366500__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_03366500__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_03366500",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_03366500__seed91611",
+      "original_job_id": "HAS_080__camels_03366500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_03366500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_03366500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_03366500__seed91611",
+      "original_job_id": "HAS_100__camels_03366500__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_14325000__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_14325000",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_14325000__seed91611",
+      "original_job_id": "HAS_zero__camels_14325000__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_14325000__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_14325000",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_14325000__seed91611",
+      "original_job_id": "HAS_020__camels_14325000__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_14325000__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_14325000",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_14325000__seed91611",
+      "original_job_id": "HAS_040__camels_14325000__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_14325000__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_14325000",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_14325000__seed91611",
+      "original_job_id": "HAS_060__camels_14325000__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_14325000__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_14325000",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_14325000__seed91611",
+      "original_job_id": "HAS_080__camels_14325000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_14325000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_14325000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_14325000__seed91611",
+      "original_job_id": "HAS_100__camels_14325000__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_06921200__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_06921200",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_06921200__seed91611",
+      "original_job_id": "HAS_zero__camels_06921200__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_06921200__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_06921200",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_06921200__seed91611",
+      "original_job_id": "HAS_020__camels_06921200__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_06921200__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_06921200",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_06921200__seed91611",
+      "original_job_id": "HAS_040__camels_06921200__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_06921200__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_06921200",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_06921200__seed91611",
+      "original_job_id": "HAS_060__camels_06921200__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_06921200__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_06921200",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_06921200__seed91611",
+      "original_job_id": "HAS_080__camels_06921200__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06921200__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06921200",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06921200__seed91611",
+      "original_job_id": "HAS_100__camels_06921200__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_01491000__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_01491000",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_01491000__seed91611",
+      "original_job_id": "HAS_zero__camels_01491000__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_01491000__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_01491000",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_01491000__seed91611",
+      "original_job_id": "HAS_020__camels_01491000__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_01491000__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_01491000",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_01491000__seed91611",
+      "original_job_id": "HAS_040__camels_01491000__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_01491000__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_01491000",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_01491000__seed91611",
+      "original_job_id": "HAS_060__camels_01491000__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_01491000__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_01491000",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_01491000__seed91611",
+      "original_job_id": "HAS_080__camels_01491000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01491000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01491000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01491000__seed91611",
+      "original_job_id": "HAS_100__camels_01491000__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_14138870__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_14138870",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_14138870__seed91611",
+      "original_job_id": "HAS_zero__camels_14138870__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_14138870__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_14138870",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_14138870__seed91611",
+      "original_job_id": "HAS_020__camels_14138870__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_14138870__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_14138870",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_14138870__seed91611",
+      "original_job_id": "HAS_040__camels_14138870__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_14138870__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_14138870",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_14138870__seed91611",
+      "original_job_id": "HAS_060__camels_14138870__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_14138870__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_14138870",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_14138870__seed91611",
+      "original_job_id": "HAS_080__camels_14138870__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_14138870__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_14138870",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_14138870__seed91611",
+      "original_job_id": "HAS_100__camels_14138870__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_01414500__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_01414500",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_01414500__seed91611",
+      "original_job_id": "HAS_zero__camels_01414500__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_01414500__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_01414500",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_01414500__seed91611",
+      "original_job_id": "HAS_020__camels_01414500__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_01414500__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_01414500",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_01414500__seed91611",
+      "original_job_id": "HAS_040__camels_01414500__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_01414500__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_01414500",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_01414500__seed91611",
+      "original_job_id": "HAS_060__camels_01414500__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_01414500__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_01414500",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_01414500__seed91611",
+      "original_job_id": "HAS_080__camels_01414500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01414500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01414500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01414500__seed91611",
+      "original_job_id": "HAS_100__camels_01414500__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_01552000__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_01552000",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_01552000__seed91611",
+      "original_job_id": "HAS_zero__camels_01552000__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_01552000__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_01552000",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_01552000__seed91611",
+      "original_job_id": "HAS_020__camels_01552000__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_01552000__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_01552000",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_01552000__seed91611",
+      "original_job_id": "HAS_040__camels_01552000__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_01552000__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_01552000",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_01552000__seed91611",
+      "original_job_id": "HAS_060__camels_01552000__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_01552000__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_01552000",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_01552000__seed91611",
+      "original_job_id": "HAS_080__camels_01552000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01552000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01552000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01552000__seed91611",
+      "original_job_id": "HAS_100__camels_01552000__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_14158500__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_14158500",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_14158500__seed91611",
+      "original_job_id": "HAS_zero__camels_14158500__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_14158500__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_14158500",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_14158500__seed91611",
+      "original_job_id": "HAS_020__camels_14158500__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_14158500__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_14158500",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_14158500__seed91611",
+      "original_job_id": "HAS_040__camels_14158500__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_14158500__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_14158500",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_14158500__seed91611",
+      "original_job_id": "HAS_060__camels_14158500__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_14158500__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_14158500",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_14158500__seed91611",
+      "original_job_id": "HAS_080__camels_14158500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_14158500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_14158500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_14158500__seed91611",
+      "original_job_id": "HAS_100__camels_14158500__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_11478500__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_11478500",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_11478500__seed91611",
+      "original_job_id": "HAS_zero__camels_11478500__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_11478500__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_11478500",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_11478500__seed91611",
+      "original_job_id": "HAS_020__camels_11478500__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_11478500__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_11478500",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_11478500__seed91611",
+      "original_job_id": "HAS_040__camels_11478500__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_11478500__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_11478500",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_11478500__seed91611",
+      "original_job_id": "HAS_060__camels_11478500__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_11478500__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_11478500",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_11478500__seed91611",
+      "original_job_id": "HAS_080__camels_11478500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_11478500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_11478500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_11478500__seed91611",
+      "original_job_id": "HAS_100__camels_11478500__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_02298123__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_02298123",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_02298123__seed91611",
+      "original_job_id": "HAS_zero__camels_02298123__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_02298123__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_02298123",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_02298123__seed91611",
+      "original_job_id": "HAS_020__camels_02298123__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_02298123__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_02298123",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_02298123__seed91611",
+      "original_job_id": "HAS_040__camels_02298123__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_02298123__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_02298123",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_02298123__seed91611",
+      "original_job_id": "HAS_060__camels_02298123__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_02298123__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_02298123",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_02298123__seed91611",
+      "original_job_id": "HAS_080__camels_02298123__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02298123__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02298123",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02298123__seed91611",
+      "original_job_id": "HAS_100__camels_02298123__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_09510200__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_09510200",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_09510200__seed91611",
+      "original_job_id": "HAS_zero__camels_09510200__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_09510200__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_09510200",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_09510200__seed91611",
+      "original_job_id": "HAS_020__camels_09510200__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_09510200__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_09510200",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_09510200__seed91611",
+      "original_job_id": "HAS_040__camels_09510200__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_09510200__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_09510200",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_09510200__seed91611",
+      "original_job_id": "HAS_060__camels_09510200__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_09510200__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_09510200",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_09510200__seed91611",
+      "original_job_id": "HAS_080__camels_09510200__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_09510200__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_09510200",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_09510200__seed91611",
+      "original_job_id": "HAS_100__camels_09510200__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_08150800__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_08150800",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_08150800__seed91611",
+      "original_job_id": "HAS_zero__camels_08150800__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_08150800__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_08150800",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_08150800__seed91611",
+      "original_job_id": "HAS_020__camels_08150800__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_08150800__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_08150800",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_08150800__seed91611",
+      "original_job_id": "HAS_040__camels_08150800__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_08150800__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_08150800",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_08150800__seed91611",
+      "original_job_id": "HAS_060__camels_08150800__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_08150800__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_08150800",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_08150800__seed91611",
+      "original_job_id": "HAS_080__camels_08150800__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08150800__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08150800",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08150800__seed91611",
+      "original_job_id": "HAS_100__camels_08150800__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_05508805__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_05508805",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_05508805__seed91611",
+      "original_job_id": "HAS_zero__camels_05508805__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_05508805__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_05508805",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_05508805__seed91611",
+      "original_job_id": "HAS_020__camels_05508805__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_05508805__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_05508805",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_05508805__seed91611",
+      "original_job_id": "HAS_040__camels_05508805__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_05508805__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_05508805",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_05508805__seed91611",
+      "original_job_id": "HAS_060__camels_05508805__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_05508805__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_05508805",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_05508805__seed91611",
+      "original_job_id": "HAS_080__camels_05508805__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_05508805__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_05508805",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_05508805__seed91611",
+      "original_job_id": "HAS_100__camels_05508805__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_07299670__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_07299670",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_07299670__seed91611",
+      "original_job_id": "HAS_zero__camels_07299670__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_07299670__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_07299670",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_07299670__seed91611",
+      "original_job_id": "HAS_020__camels_07299670__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_07299670__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_07299670",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_07299670__seed91611",
+      "original_job_id": "HAS_040__camels_07299670__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_07299670__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_07299670",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_07299670__seed91611",
+      "original_job_id": "HAS_060__camels_07299670__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_07299670__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_07299670",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_07299670__seed91611",
+      "original_job_id": "HAS_080__camels_07299670__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07299670__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07299670",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07299670__seed91611",
+      "original_job_id": "HAS_100__camels_07299670__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_10348850__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_10348850",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_10348850__seed91611",
+      "original_job_id": "HAS_zero__camels_10348850__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_10348850__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_10348850",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_10348850__seed91611",
+      "original_job_id": "HAS_020__camels_10348850__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_10348850__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_10348850",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_10348850__seed91611",
+      "original_job_id": "HAS_040__camels_10348850__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_10348850__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_10348850",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_10348850__seed91611",
+      "original_job_id": "HAS_060__camels_10348850__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_10348850__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_10348850",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_10348850__seed91611",
+      "original_job_id": "HAS_080__camels_10348850__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_10348850__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_10348850",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_10348850__seed91611",
+      "original_job_id": "HAS_100__camels_10348850__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_10242000__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_10242000",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_10242000__seed91611",
+      "original_job_id": "HAS_zero__camels_10242000__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_10242000__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_10242000",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_10242000__seed91611",
+      "original_job_id": "HAS_020__camels_10242000__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_10242000__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_10242000",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_10242000__seed91611",
+      "original_job_id": "HAS_040__camels_10242000__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_10242000__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_10242000",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_10242000__seed91611",
+      "original_job_id": "HAS_060__camels_10242000__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_10242000__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_10242000",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_10242000__seed91611",
+      "original_job_id": "HAS_080__camels_10242000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_10242000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_10242000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_10242000__seed91611",
+      "original_job_id": "HAS_100__camels_10242000__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_10023000__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_10023000",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_10023000__seed91611",
+      "original_job_id": "HAS_zero__camels_10023000__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_10023000__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_10023000",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_10023000__seed91611",
+      "original_job_id": "HAS_020__camels_10023000__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_10023000__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_10023000",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_10023000__seed91611",
+      "original_job_id": "HAS_040__camels_10023000__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_10023000__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_10023000",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_10023000__seed91611",
+      "original_job_id": "HAS_060__camels_10023000__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_10023000__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_10023000",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_10023000__seed91611",
+      "original_job_id": "HAS_080__camels_10023000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_10023000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_10023000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_10023000__seed91611",
+      "original_job_id": "HAS_100__camels_10023000__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_09386900__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_09386900",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_09386900__seed91611",
+      "original_job_id": "HAS_zero__camels_09386900__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_09386900__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_09386900",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_09386900__seed91611",
+      "original_job_id": "HAS_020__camels_09386900__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_09386900__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_09386900",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_09386900__seed91611",
+      "original_job_id": "HAS_040__camels_09386900__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_09386900__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_09386900",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_09386900__seed91611",
+      "original_job_id": "HAS_060__camels_09386900__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_09386900__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_09386900",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_09386900__seed91611",
+      "original_job_id": "HAS_080__camels_09386900__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_09386900__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_09386900",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_09386900__seed91611",
+      "original_job_id": "HAS_100__camels_09386900__seed91611"
+    },
+    {
+      "id": "v11__HAS_zero__camels_04074950__seed91611",
+      "method": "HAS_zero",
+      "basin": "camels_04074950",
+      "source_count": 0,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_zero__camels_04074950__seed91611",
+      "original_job_id": "HAS_zero__camels_04074950__seed91611"
+    },
+    {
+      "id": "v11__HAS_020__camels_04074950__seed91611",
+      "method": "HAS_020",
+      "basin": "camels_04074950",
+      "source_count": 20,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_020__camels_04074950__seed91611",
+      "original_job_id": "HAS_020__camels_04074950__seed91611"
+    },
+    {
+      "id": "v11__HAS_040__camels_04074950__seed91611",
+      "method": "HAS_040",
+      "basin": "camels_04074950",
+      "source_count": 40,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_040__camels_04074950__seed91611",
+      "original_job_id": "HAS_040__camels_04074950__seed91611"
+    },
+    {
+      "id": "v11__HAS_060__camels_04074950__seed91611",
+      "method": "HAS_060",
+      "basin": "camels_04074950",
+      "source_count": 60,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_060__camels_04074950__seed91611",
+      "original_job_id": "HAS_060__camels_04074950__seed91611"
+    },
+    {
+      "id": "v11__HAS_080__camels_04074950__seed91611",
+      "method": "HAS_080",
+      "basin": "camels_04074950",
+      "source_count": 80,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_080__camels_04074950__seed91611",
+      "original_job_id": "HAS_080__camels_04074950__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04074950__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04074950",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04074950__seed91611",
+      "original_job_id": "HAS_100__camels_04074950__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02143000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02143000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02143000__seed91611",
+      "original_job_id": "HAS_100__camels_02143000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_03285000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_03285000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_03285000__seed91611",
+      "original_job_id": "HAS_100__camels_03285000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02053200__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02053200",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02053200__seed91611",
+      "original_job_id": "HAS_100__camels_02053200__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07056000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07056000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07056000__seed91611",
+      "original_job_id": "HAS_100__camels_07056000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_03450000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_03450000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_03450000__seed91611",
+      "original_job_id": "HAS_100__camels_03450000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02479155__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02479155",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02479155__seed91611",
+      "original_job_id": "HAS_100__camels_02479155__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02384540__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02384540",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02384540__seed91611",
+      "original_job_id": "HAS_100__camels_02384540__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01639500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01639500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01639500__seed91611",
+      "original_job_id": "HAS_100__camels_01639500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07195800__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07195800",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07195800__seed91611",
+      "original_job_id": "HAS_100__camels_07195800__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_11476600__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_11476600",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_11476600__seed91611",
+      "original_job_id": "HAS_100__camels_11476600__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02479300__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02479300",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02479300__seed91611",
+      "original_job_id": "HAS_100__camels_02479300__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01580000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01580000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01580000__seed91611",
+      "original_job_id": "HAS_100__camels_01580000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01669520__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01669520",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01669520__seed91611",
+      "original_job_id": "HAS_100__camels_01669520__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02143040__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02143040",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02143040__seed91611",
+      "original_job_id": "HAS_100__camels_02143040__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_03498500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_03498500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_03498500__seed91611",
+      "original_job_id": "HAS_100__camels_03498500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07196900__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07196900",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07196900__seed91611",
+      "original_job_id": "HAS_100__camels_07196900__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_14301000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_14301000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_14301000__seed91611",
+      "original_job_id": "HAS_100__camels_14301000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08025500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08025500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08025500__seed91611",
+      "original_job_id": "HAS_100__camels_08025500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02464146__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02464146",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02464146__seed91611",
+      "original_job_id": "HAS_100__camels_02464146__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08013000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08013000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08013000__seed91611",
+      "original_job_id": "HAS_100__camels_08013000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01022500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01022500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01022500__seed91611",
+      "original_job_id": "HAS_100__camels_01022500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04296000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04296000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04296000__seed91611",
+      "original_job_id": "HAS_100__camels_04296000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_12143600__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_12143600",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_12143600__seed91611",
+      "original_job_id": "HAS_100__camels_12143600__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01195100__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01195100",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01195100__seed91611",
+      "original_job_id": "HAS_100__camels_01195100__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04213000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04213000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04213000__seed91611",
+      "original_job_id": "HAS_100__camels_04213000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04122500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04122500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04122500__seed91611",
+      "original_job_id": "HAS_100__camels_04122500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01434025__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01434025",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01434025__seed91611",
+      "original_job_id": "HAS_100__camels_01434025__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01123000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01123000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01123000__seed91611",
+      "original_job_id": "HAS_100__camels_01123000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02016000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02016000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02016000__seed91611",
+      "original_job_id": "HAS_100__camels_02016000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01052500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01052500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01052500__seed91611",
+      "original_job_id": "HAS_100__camels_01052500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_13240000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_13240000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_13240000__seed91611",
+      "original_job_id": "HAS_100__camels_13240000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04216418__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04216418",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04216418__seed91611",
+      "original_job_id": "HAS_100__camels_04216418__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01134500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01134500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01134500__seed91611",
+      "original_job_id": "HAS_100__camels_01134500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_12447390__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_12447390",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_12447390__seed91611",
+      "original_job_id": "HAS_100__camels_12447390__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04127918__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04127918",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04127918__seed91611",
+      "original_job_id": "HAS_100__camels_04127918__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01613050__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01613050",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01613050__seed91611",
+      "original_job_id": "HAS_100__camels_01613050__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01439500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01439500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01439500__seed91611",
+      "original_job_id": "HAS_100__camels_01439500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_13340000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_13340000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_13340000__seed91611",
+      "original_job_id": "HAS_100__camels_13340000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_12056500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_12056500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_12056500__seed91611",
+      "original_job_id": "HAS_100__camels_12056500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01118300__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01118300",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01118300__seed91611",
+      "original_job_id": "HAS_100__camels_01118300__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08202700__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08202700",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08202700__seed91611",
+      "original_job_id": "HAS_100__camels_08202700__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07376000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07376000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07376000__seed91611",
+      "original_job_id": "HAS_100__camels_07376000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08195000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08195000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08195000__seed91611",
+      "original_job_id": "HAS_100__camels_08195000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_11141280__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_11141280",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_11141280__seed91611",
+      "original_job_id": "HAS_100__camels_11141280__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02198100__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02198100",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02198100__seed91611",
+      "original_job_id": "HAS_100__camels_02198100__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08082700__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08082700",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08082700__seed91611",
+      "original_job_id": "HAS_100__camels_08082700__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02231342__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02231342",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02231342__seed91611",
+      "original_job_id": "HAS_100__camels_02231342__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02193340__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02193340",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02193340__seed91611",
+      "original_job_id": "HAS_100__camels_02193340__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08079600__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08079600",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08079600__seed91611",
+      "original_job_id": "HAS_100__camels_08079600__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02128000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02128000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02128000__seed91611",
+      "original_job_id": "HAS_100__camels_02128000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08164300__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08164300",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08164300__seed91611",
+      "original_job_id": "HAS_100__camels_08164300__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06876700__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06876700",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06876700__seed91611",
+      "original_job_id": "HAS_100__camels_06876700__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_05595730__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_05595730",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_05595730__seed91611",
+      "original_job_id": "HAS_100__camels_05595730__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02299950__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02299950",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02299950__seed91611",
+      "original_job_id": "HAS_100__camels_02299950__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06878000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06878000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06878000__seed91611",
+      "original_job_id": "HAS_100__camels_06878000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02070000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02070000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02070000__seed91611",
+      "original_job_id": "HAS_100__camels_02070000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06889200__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06889200",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06889200__seed91611",
+      "original_job_id": "HAS_100__camels_06889200__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_02298608__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_02298608",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_02298608__seed91611",
+      "original_job_id": "HAS_100__camels_02298608__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_07301410__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_07301410",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_07301410__seed91611",
+      "original_job_id": "HAS_100__camels_07301410__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_11151300__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_11151300",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_11151300__seed91611",
+      "original_job_id": "HAS_100__camels_11151300__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06339500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06339500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06339500__seed91611",
+      "original_job_id": "HAS_100__camels_06339500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_04196800__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_04196800",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_04196800__seed91611",
+      "original_job_id": "HAS_100__camels_04196800__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06350000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06350000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06350000__seed91611",
+      "original_job_id": "HAS_100__camels_06350000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_11383500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_11383500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_11383500__seed91611",
+      "original_job_id": "HAS_100__camels_11383500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06479438__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06479438",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06479438__seed91611",
+      "original_job_id": "HAS_100__camels_06479438__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_09430600__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_09430600",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_09430600__seed91611",
+      "original_job_id": "HAS_100__camels_09430600__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06037500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06037500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06037500__seed91611",
+      "original_job_id": "HAS_100__camels_06037500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_08377900__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_08377900",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_08377900__seed91611",
+      "original_job_id": "HAS_100__camels_08377900__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06447000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06447000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06447000__seed91611",
+      "original_job_id": "HAS_100__camels_06447000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06221400__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06221400",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06221400__seed91611",
+      "original_job_id": "HAS_100__camels_06221400__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06352000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06352000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06352000__seed91611",
+      "original_job_id": "HAS_100__camels_06352000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06224000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06224000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06224000__seed91611",
+      "original_job_id": "HAS_100__camels_06224000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06784000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06784000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06784000__seed91611",
+      "original_job_id": "HAS_100__camels_06784000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_05087500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_05087500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_05087500__seed91611",
+      "original_job_id": "HAS_100__camels_05087500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_01632900__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_01632900",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_01632900__seed91611",
+      "original_job_id": "HAS_100__camels_01632900__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_14020000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_14020000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_14020000__seed91611",
+      "original_job_id": "HAS_100__camels_14020000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_06043500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_06043500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_06043500__seed91611",
+      "original_job_id": "HAS_100__camels_06043500__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_13083000__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_13083000",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_13083000__seed91611",
+      "original_job_id": "HAS_100__camels_13083000__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_09505350__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_09505350",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_09505350__seed91611",
+      "original_job_id": "HAS_100__camels_09505350__seed91611"
+    },
+    {
+      "id": "v11__HAS_100__camels_13338500__seed91611",
+      "method": "HAS_100",
+      "basin": "camels_13338500",
+      "source_count": 100,
+      "seed": 91611,
+      "budget_seconds": 7200,
+      "snapshot_seconds": [
+        3600
+      ],
+      "output": "runs/v11__HAS_100__camels_13338500__seed91611",
+      "original_job_id": "HAS_100__camels_13338500__seed91611"
+    }
+  ],
+  "cross_group_start": "independent",
+  "reuse_old_target_checkpoints": false
+}

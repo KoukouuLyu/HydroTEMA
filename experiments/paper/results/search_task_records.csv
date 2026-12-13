@@ -1,0 +1,81 @@
+setting,basin,structures,viable_structures,configurations,tokens
+HydroTEMA,01414500,9.0,6.0,12.0,1829023.0
+HydroTEMA,01491000,8.0,7.0,11.0,1659600.0
+HydroTEMA,01552000,12.0,9.0,13.0,2630596.0
+HydroTEMA,02298123,4.0,2.0,6.0,586152.0
+HydroTEMA,03366500,4.0,3.0,7.0,811303.0
+HydroTEMA,04074950,19.0,6.0,20.0,2746151.0
+HydroTEMA,05508805,15.0,12.0,16.0,3569936.0
+HydroTEMA,06921200,5.0,5.0,7.0,1068409.0
+HydroTEMA,07299670,32.0,12.0,33.0,9624681.0
+HydroTEMA,07362587,6.0,5.0,7.0,1281343.0
+HydroTEMA,08150800,27.0,0.0,27.0,8300619.0
+HydroTEMA,09386900,21.0,2.0,21.0,3745731.0
+HydroTEMA,09510200,16.0,9.0,16.0,3620161.0
+HydroTEMA,10023000,37.0,7.0,38.0,8678387.0
+HydroTEMA,10242000,18.0,16.0,21.0,3308876.0
+HydroTEMA,10348850,23.0,12.0,23.0,6044050.0
+HydroTEMA,11478500,4.0,4.0,7.0,754885.0
+HydroTEMA,14138870,10.0,7.0,15.0,2422533.0
+HydroTEMA,14158500,24.0,0.0,24.0,6642350.0
+HydroTEMA,14325000,8.0,7.0,12.0,1729107.0
+Single agent,01414500,11.0,8.0,41.0,34863896.0
+Single agent,01491000,1.0,1.0,5.0,2659490.0
+Single agent,01552000,6.0,5.0,202.0,262885961.0
+Single agent,02298123,3.0,2.0,16.0,6035162.0
+Single agent,03366500,6.0,4.0,56.0,31658126.0
+Single agent,04074950,1.0,1.0,10.0,2538403.0
+Single agent,05508805,9.0,7.0,55.0,40731089.0
+Single agent,06921200,9.0,4.0,25.0,9859040.0
+Single agent,07299670,3.0,0.0,12.0,3781531.0
+Single agent,07362587,7.0,4.0,24.0,13534858.0
+Single agent,08150800,12.0,0.0,397.0,315619683.0
+Single agent,09386900,5.0,0.0,12.0,3812936.0
+Single agent,09510200,10.0,3.0,31.0,8174088.0
+Single agent,10023000,1.0,1.0,10.0,2709284.0
+Single agent,10242000,6.0,6.0,33.0,10645689.0
+Single agent,10348850,9.0,7.0,306.0,309991133.0
+Single agent,11478500,11.0,8.0,61.0,28503022.0
+Single agent,14138870,19.0,17.0,74.0,28183692.0
+Single agent,14158500,25.0,2.0,75.0,24652748.0
+Single agent,14325000,5.0,5.0,33.0,19191412.0
+Without module library,01414500,2.0,2.0,5.0,1131008.0
+Without module library,01491000,6.0,4.0,8.0,1419910.0
+Without module library,01552000,4.0,3.0,6.0,1963646.0
+Without module library,02298123,1.0,1.0,4.0,599355.0
+Without module library,03366500,,,1.0,444371.0
+Without module library,04074950,3.0,3.0,4.0,988080.0
+Without module library,05508805,0.0,0.0,0.0,22551.0
+Without module library,06921200,0.0,0.0,0.0,223426.0
+Without module library,07299670,3.0,1.0,3.0,370146.0
+Without module library,07362587,,,1.0,436121.0
+Without module library,08150800,6.0,0.0,6.0,1083981.0
+Without module library,09386900,13.0,4.0,14.0,2704563.0
+Without module library,09510200,4.0,1.0,4.0,976567.0
+Without module library,10023000,4.0,1.0,4.0,1046535.0
+Without module library,10242000,4.0,2.0,5.0,926829.0
+Without module library,10348850,15.0,5.0,21.0,4041942.0
+Without module library,11478500,4.0,4.0,10.0,1646951.0
+Without module library,14138870,4.0,4.0,5.0,1264815.0
+Without module library,14158500,0.0,0.0,0.0,19166.0
+Without module library,14325000,6.0,5.0,12.0,2194988.0
+Without progressive training,01414500,3.0,2.0,3.0,225712.0
+Without progressive training,01491000,4.0,4.0,4.0,336626.0
+Without progressive training,01552000,3.0,3.0,5.0,296587.0
+Without progressive training,02298123,5.0,5.0,5.0,448495.0
+Without progressive training,03366500,5.0,5.0,5.0,524905.0
+Without progressive training,04074950,1.0,1.0,2.0,66644.0
+Without progressive training,05508805,9.0,8.0,9.0,1008450.0
+Without progressive training,06921200,2.0,1.0,2.0,110704.0
+Without progressive training,07299670,8.0,3.0,8.0,1089156.0
+Without progressive training,07362587,1.0,1.0,1.0,54987.0
+Without progressive training,08150800,8.0,0.0,8.0,1049646.0
+Without progressive training,09386900,2.0,1.0,2.0,122966.0
+Without progressive training,09510200,8.0,6.0,8.0,883454.0
+Without progressive training,10023000,3.0,0.0,3.0,223050.0
+Without progressive training,10242000,3.0,2.0,4.0,272539.0
+Without progressive training,10348850,7.0,5.0,7.0,907699.0
+Without progressive training,11478500,2.0,2.0,4.0,195763.0
+Without progressive training,14138870,7.0,5.0,9.0,890463.0
+Without progressive training,14158500,3.0,0.0,3.0,266584.0
+Without progressive training,14325000,2.0,2.0,4.0,129976.0

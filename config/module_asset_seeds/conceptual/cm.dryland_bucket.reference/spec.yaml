@@ -1,0 +1,20 @@
+module_id: cm.dryland_bucket.reference
+module_type: conceptual
+entrypoint: dryland_bucket_conceptual_branch
+mechanisms:
+  - dry_soil_deficit_memory
+  - horton_infiltration_excess_gate
+  - aridity_conditioned_transmission_loss
+  - intermittent_flow_gate
+state_variables:
+  - soil_deficit
+  - soil_storage
+  - quick_store
+  - slow_store
+  - channel_loss_store
+references:
+  - docs/references/dryland_modules.md
+outputs:
+  - conceptual_state
+  - base_flow
+  - conceptual_prediction

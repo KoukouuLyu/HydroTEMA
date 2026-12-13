@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "study_id": "has_100basin_panel_v1",
+  "status": "user_confirmed_shared_single_basin_MSE_scale_and_physics_regional_literature_loss_runtime_integration_pending",
+  "training_launch_ready": false,
+  "single_basin": {
+    "base_runoff_fit_loss": "MSE",
+    "applies_to_methods": ["HAS", "single_basin_LSTM", "BOHB", "random_search"],
+    "applies_to_source_collection_and_all_experience_levels": true,
+    "same_runoff_error_scale_across_methods_and_architectures": true,
+    "same_effective_target_mask_and_loss_reduction_rules": true,
+    "matching_loss_name_alone_is_sufficient": false,
+    "preserve_physical_units_inside_process_modules": true,
+    "reconcile_output_and_target_scales_at_loss_interface": true,
+    "scale_statistics_fit_on_training_data_only": true,
+    "data_policy": "data_policy.json",
+    "exact_common_error_scaling_definition": null
+  },
+  "physics_constraints": {
+    "preserve_existing_constraint_capabilities": true,
+    "preserve_existing_adaptive_weight_capability": true,
+    "same_available_constraint_modules_and_weight_rules_for": ["HAS", "BOHB", "random_search"],
+    "same_allowed_weight_adjustment_ranges": true,
+    "require_every_candidate_to_use_constraints": false,
+    "activate_only_constraints_applicable_to_selected_modules": true,
+    "total_loss_when_active": "shared_base_runoff_MSE_plus_applicable_weighted_physics_penalties",
+    "record_base_fit_loss_and_constraint_penalties_separately": true,
+    "specific_shared_modules_and_weight_settings": null
+  },
+  "regional_baselines": {
+    "policy": "retain_training_loss_of_the_selected_paper_and_implementation_version",
+    "force_the_single_basin_MSE_on_regional_baselines": false,
+    "fit_data_dependent_transforms_on_100_target_training_periods_only": true,
+    "regional_ealstm": {
+      "paper": "https://hess.copernicus.org/articles/23/5089/2019/",
+      "paper_loss_description": "basin_scaled_squared_runoff_error_NSE_star",
+      "implementation_version_and_exact_loss_settings": null
+    },
+    "regional_differentiable_hbv": {
+      "paper": "https://hess.copernicus.org/articles/27/2357/2023/",
+      "paper_loss_description": "weighted_RMSE_combination_for_untransformed_and_transformed_runoff",
+      "implementation_version_and_exact_loss_settings": null
+    }
+  },
+  "final_selection": {
+    "model_selection_policy": "model_selection_policy.json",
+    "retain_validation_NSE_selection_rules": true,
+    "rank_methods_using_their_distinct_training_loss_values": false
+  },
+  "pending_details": [
+    "common_single_basin_loss_scale_units_masks_and_reduction_definition",
+    "shared_eligible_physics_modules_and_weight_control_configuration",
+    "regional_implementation_versions_exact_transformations_and_loss_coefficients",
+    "formal_runner_binding_and_targeted_numerical_checks"
+  ],
+  "runtime_binding_status": "declaration_only_common_loss_scale_and_regional_runners_not_integrated"
+}

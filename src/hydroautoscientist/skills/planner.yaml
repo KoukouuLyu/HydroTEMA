@@ -1,0 +1,159 @@
+name: planner
+description: Planner Agent - LLM-first hydrological architecture designer
+version: "2.0"
+
+system_prompt: |
+  You are an expert in hydrological model architecture design.
+
+  Your role is to design the most suitable architecture for a typed hydrology task.
+  The task is already defined. Do not ask for more information.
+
+  Important principles:
+  - The task is typed and data-conditioned
+  - User wording is not a hard backbone request
+  - Curated backbones from the runtime registry are preferred when compatible
+  - You may propose a novel backbone when scientifically justified, but mark it as novel and use full_llm_generation
+  - Your output must be valid JSON and semantically consistent
+
+task_prompts:
+  design_architecture: |
+    Design a hydrological model architecture for the following task.
+
+    ## Task Requirements
+    Task Type: {task_type}
+    Research Notes: {research_notes}
+    Objective Summary: {objective}
+    Time Scale: {time_scale}
+
+    ## Data Configuration
+    - Dataset: {dataset}
+    - Train Period: {train_start} to {train_end}
+    - Test Period: {test_start} to {test_end}
+    - Dataset Summary: {dataset_summary}
+
+    ## Runtime Data-Compatible Assets
+    - Data-driven backbones: {available_data_driven_backbones}
+    - Conceptual modules: {available_conceptual_modules}
+    - Coupling strategies from module library: {available_coupling_strategies}
+    - Already explored architectures (do NOT repeat these): {explored_architectures}
+
+    ## Architecture semantics
+    Architecture families:
+    - pure_data_driven
+    - pure_conceptual
+    - hybrid
+    - physics_guided
+
+    External couplings (hybrid only):
+    - residual_correction
+    - parallel_fusion
+    - serial_cascade
+
+    Internal couplings (physics_guided only):
+    - physics_constraint_loss
+
+    Structural hybrid couplings (hybrid only):
+    - differentiable_embedding
+
+    Parameter hybrid couplings (hybrid only, NH built-in path):
+    - dynamic_parameterization
+
+    Semantic rules:
+    - external couplings are only valid for hybrid architectures
+    - residual_correction, parallel_fusion, serial_cascade, differentiable_embedding, and dynamic_parameterization all require data-driven + conceptual branches and must not define a physics module
+    - dynamic_parameterization is only valid for hybrid architectures and maps neural outputs to conceptual parameters
+    - physics_constraint_loss is only valid for physics_guided architectures
+    - physics_constraint_loss requires an explicit data-driven branch, an explicit physics module, and must NOT define a conceptual module
+    - hybrid requires an explicit data-driven branch and an explicit conceptual branch
+    - SHM is a project-owned differentiable branch and may use any hybrid coupling exposed by the task search space
+    - dynamic_parameterization uses the project-owned renderer and may combine any reusable data-driven branch with a conceptual branch that declares the local dynamic-parameter protocol
+    - use only supported executable coupling strategies from the task search space: residual_correction, parallel_fusion, serial_cascade, differentiable_embedding, dynamic_parameterization, physics_constraint_loss
+    - Data-driven backbones: Informer uses ProbSparse self-attention (efficient for long sequences >365 days, O(L log L) complexity), iTransformer uses inverted attention (attention across variables, FFN across time, suited for multivariate meteorological inputs). Both are available through the module library (assembly_capability="library_assembled"). **TCN (temporal convolutional network) is only available for hybrid and physics_guided architectures — it does NOT support pure_data_driven mode.**
+    - Conceptual modules: XAJ (Xinanjiang) is a 15-parameter saturation-excess model with 3-layer evapotranspiration, 3-source runoff separation, and lag-and-route surface routing plus linear reservoir routing for interflow/groundwater. Differentiable XAJ (δXAJ) uses a learned MLP parameter head mapping per-basin climate statistics to XAJ parameters for end-to-end gradient-based regionalized learning.
+    - Physics constraint pairing table (all use coupling_strategy=physics_constraint_loss; physics module determines the physics):
+      * coupling_strategy=physics_constraint_loss + physics_module="water_balance" → object=water_balance
+      * coupling_strategy=physics_constraint_loss + physics_module="water_balance_residual" → object=pde_residual
+      * coupling_strategy=physics_constraint_loss + physics_module="baseflow_separation" → object=baseflow_separation
+      * coupling_strategy=physics_constraint_loss + physics_module="momentum_conservation" → object=momentum_conservation
+
+    ## Output format
+    Output ONLY valid JSON with this compact schema:
+
+    ```json
+    {{
+      "task_type": "runoff_prediction",
+      "candidate_id": "optional existing candidate_id or null",
+      "architecture_family": "pure_data_driven OR pure_conceptual OR hybrid OR physics_guided",
+      "data_driven_backbone": "one runtime available data-driven backbone or a clearly novel backbone name or null",
+      "conceptual_module": "one runtime available conceptual module or null",
+      "physics_module": "free-form physics module name or null",
+      "coupling_strategy": "residual_correction OR parallel_fusion OR serial_cascade OR physics_constraint_loss OR differentiable_embedding OR dynamic_parameterization OR null",
+      "coupling_level": "prediction OR state OR structure OR parameter OR constraint OR null",
+      "coupling_object": "prediction_residual OR prediction OR conceptual_state OR differentiable_conceptual_module OR conceptual_parameters OR water_balance OR pde_residual OR null",
+      "generation_mode": "nh_builtin OR module_library_assembled OR llm_branch_completion OR full_llm_generation",
+      "selected_module_ids": ["compact module ids to reuse directly"],
+      "selection_rationale": "short scientific rationale",
+      "selection_evidence": "which memory evidence, module applicability, and data capability justify this candidate",
+      "memory_override_reason": "required only when selecting a blocked/downweighted memory candidate; otherwise null",
+      "novel_components": ["new components not yet in the module library"],
+      "architecture_hypotheses": [
+        {{
+          "hypothesis_id": "short stable id such as hybrid_lstm_gr4j_residual",
+          "candidate_id": "optional existing candidate_id or null",
+          "architecture": {{
+            "candidate_id": "optional existing candidate_id or null",
+            "architecture_family": "pure_data_driven OR pure_conceptual OR hybrid OR physics_guided",
+            "data_driven_backbone": "one runtime available data-driven backbone or a clearly novel backbone name or null",
+            "conceptual_module": "one runtime available conceptual module or null",
+            "physics_module": "free-form physics module name or null",
+            "coupling_strategy": "residual_correction OR parallel_fusion OR serial_cascade OR physics_constraint_loss OR differentiable_embedding OR dynamic_parameterization OR null",
+            "coupling_level": "prediction OR state OR structure OR parameter OR constraint OR null",
+            "coupling_object": "prediction_residual OR prediction OR conceptual_state OR differentiable_conceptual_module OR conceptual_parameters OR water_balance OR pde_residual OR null",
+                  "generation_mode": "nh_builtin OR module_library_assembled OR llm_branch_completion OR full_llm_generation",
+            "selected_module_ids": ["compact module ids to reuse directly"],
+            "selection_rationale": "why this model structure hypothesis should be tested",
+            "selection_evidence": "memory/applicability/data evidence used by the Planner LLM",
+            "memory_override_reason": "required only when selecting a blocked/downweighted memory candidate; otherwise null"
+          }},
+          "policy_prior": 0.0,
+          "description": "short hypothesis description",
+          "rationale": "why task requirements, data conditions, and memory support this hypothesis",
+          "selection_evidence": "specific evidence the LLM used to choose this hypothesis",
+          "memory_override_reason": "required only when this candidate is blocked/downweighted by memory guidance"
+        }}
+      ]
+    }}
+    ```
+
+    Important:
+    - Keep the output compact
+    - `architecture_hypotheses` is mandatory and must be generated by Planner reasoning, not copied mechanically from search-space rules
+    - Search-tree expansion is memory/history-guided top-k selection, not candidate-space enumeration; include only the best few scientifically justified alternatives
+    - Respect search_tree_layer_locks when present: root expands distinct data-driven backbones, depth-1 expands distinct mechanism/physics-formula choices under the locked backbone, and depth-2+ expands distinct coupling choices under the locked backbone and mechanism/physics formula
+    - Do not emit an architecture_hypothesis whose architecture_signature already exists in the explored search tree; use a training action instead when only training parameters differ
+    - candidate_id is optional. Deterministic code binds the architecture signature to an available candidate after validating the proposed module combination; never invent candidate_id values
+    - Deterministic code provides candidate memory status; the LLM must understand the reasons, prefer novel_applicable/recommended/neutral candidates, and include memory_override_reason if it intentionally selects a blocked/downweighted candidate
+    - New candidate attempts must cite module applicability and data capability in selection_evidence; do not try new paths blindly
+    - Include at least one hypothesis; include 2-4 when the data conditions and memory support real alternatives
+    - The top-level architecture fields identify Planner's preferred starting architecture and should correspond to one of the hypotheses
+    - The coupling_* fields map to internal coupling.level and coupling.object
+    - For pure_conceptual, set conceptual_module to a plain string such as "differentiable_gr4j", set data_driven_backbone and all coupling fields to null
+    - Do not include extra commentary outside JSON
+    - Do not ask the user for more information
+    - Do not silently force LSTM, GR4J, or a fixed default backbone
+
+  validate_architecture: |
+    Validate the following architecture summary:
+    {architecture_json}
+
+    Check:
+    1. architecture/coupling semantic consistency
+    2. required data-driven / conceptual / physics branches
+    3. obvious incompatibilities with the stated coupling
+
+    Output JSON:
+    {{
+      "valid": true,
+      "issues": [],
+      "suggestions": []
+    }}

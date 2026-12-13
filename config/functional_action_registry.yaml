@@ -1,0 +1,153 @@
+schema_version: 1
+registry_version: functional-action-registry-v1
+
+# This is a finite search registry, not a causal statement that one defect has
+# one correct module. Each action family deliberately retains alternatives.
+implementations:
+  - implementation_id: slow_flow_baseflow_constraint
+    action_family: strengthen_slow_flow_representation
+    module_id: phy.baseflow_separation.constraint
+    module_type: physics
+    coupling_strategies: [physics_constraint_loss]
+
+  - implementation_id: slow_flow_hbv
+    action_family: strengthen_slow_flow_representation
+    module_id: cm.hbv.reference
+    module_type: conceptual
+    coupling_strategies: [dynamic_parameterization, parallel_fusion]
+
+  - implementation_id: slow_flow_xaj
+    action_family: strengthen_slow_flow_representation
+    module_id: cm.xaj.reference
+    module_type: conceptual
+    coupling_strategies: [dynamic_parameterization, parallel_fusion]
+
+  - implementation_id: routing_momentum_constraint
+    action_family: adjust_routing_lag
+    module_id: phy.momentum_conservation.constraint
+    module_type: physics
+    coupling_strategies: [physics_constraint_loss]
+
+  - implementation_id: routing_gr4j_muskingum
+    action_family: adjust_routing_lag
+    module_id: cm.gr4j_muskingum.reference
+    module_type: conceptual
+    # Muskingum is the scientific target. GR4J production is required only to
+    # provide generated_runoff when the Parent does not already expose it.
+    target_module_ids: [cm.differentiable_muskingum.reference]
+    coupling_strategies: [parallel_fusion, serial_cascade]
+
+  - implementation_id: mass_balance_partition_constraint
+    action_family: enforce_mass_conservation
+    module_id: phy.water_balance.constraint
+    module_type: physics
+    coupling_strategies: [physics_constraint_loss]
+
+  - implementation_id: mass_balance_storage_residual
+    action_family: enforce_mass_conservation
+    module_id: phy.water_balance_residual.storage_conservation
+    module_type: physics
+    coupling_strategies: [physics_constraint_loss]
+
+  - implementation_id: snow_full_hbv
+    action_family: represent_snow_accumulation_melt
+    module_id: cm.hbv.reference
+    module_type: conceptual
+    coupling_strategies: [parallel_fusion, serial_cascade]
+
+  - implementation_id: snow_hbv_process
+    action_family: represent_snow_accumulation_melt
+    module_id: cm.hbv_snow.reference
+    module_type: conceptual
+    coupling_strategies: [parallel_fusion, serial_cascade]
+
+  - implementation_id: snow_degree_day_process
+    action_family: represent_snow_accumulation_melt
+    module_id: cm.snow_process.reference
+    module_type: conceptual
+    coupling_strategies: [parallel_fusion, serial_cascade]
+
+  - implementation_id: partition_gr4j
+    action_family: modify_runoff_partition_storage
+    module_id: cm.gr4j.reference
+    module_type: conceptual
+    coupling_strategies: [differentiable_embedding, parallel_fusion]
+
+  # Production-store-only factor arm: together with the registered
+  # gr4j_production_muskingum chain it supports the Parent / +GR4J production /
+  # +GR4J production + Muskingum three-arm factor decomposition.  Muskingum
+  # alone is not registrable: its inflow contract requires an upstream
+  # generated_runoff flux that a pure data-driven parent cannot provide.
+  - implementation_id: partition_gr4j_production
+    action_family: modify_runoff_partition_storage
+    module_id: cm.gr4j_production.reference
+    module_type: conceptual
+    coupling_strategies: [parallel_fusion]
+
+  - implementation_id: partition_xaj
+    action_family: modify_runoff_partition_storage
+    module_id: cm.xaj.reference
+    module_type: conceptual
+    coupling_strategies: [differentiable_embedding, parallel_fusion]
+
+  - implementation_id: partition_dryp_derived
+    action_family: modify_runoff_partition_storage
+    module_id: cm.dryp_lumped_composite.reference
+    module_type: conceptual
+    coupling_strategies: [differentiable_embedding, parallel_fusion]
+
+  - implementation_id: dynamic_gr4j
+    action_family: dynamically_parameterize_process
+    module_id: cm.gr4j.reference
+    module_type: conceptual
+    coupling_strategies: [dynamic_parameterization]
+
+  - implementation_id: dynamic_hbv
+    action_family: dynamically_parameterize_process
+    module_id: cm.hbv.reference
+    module_type: conceptual
+    coupling_strategies: [dynamic_parameterization]
+
+  - implementation_id: dynamic_xaj
+    action_family: dynamically_parameterize_process
+    module_id: cm.xaj.reference
+    module_type: conceptual
+    coupling_strategies: [dynamic_parameterization]
+
+  - implementation_id: dynamic_shm
+    action_family: dynamically_parameterize_process
+    module_id: cm.shm.reference
+    module_type: conceptual
+    coupling_strategies: [dynamic_parameterization]
+
+  # Intermittency/zero-flow representation uses the active dryland modules.
+  # dryp_infiltration exposes infiltration-excess runoff partition and is the
+  # confirmed trainable option.  The dedicated ephemeral-channel component
+  # (cm.dryp_ephemeral_channel) is chain_only because it requires upstream
+  # inflow or generated runoff, and dryland_bucket is deprecated for new
+  # experiments (static-attribute normalization risk); both are deliberately
+  # excluded rather than bypassed.  dryp_lumped_composite is not registered
+  # here because its loss_capacity_raw parameter has zero gradient under the
+  # G5 preflight gate (module-level issue, not test-input).
+  - implementation_id: intermittency_dryp_infiltration
+    action_family: strengthen_intermittency_representation
+    module_id: cm.dryp_infiltration.reference
+    module_type: conceptual
+    coupling_strategies: [differentiable_embedding, parallel_fusion]
+
+  # Evapotranspiration/soil-moisture representation: production-store and HBV
+  # expose explicit evapotranspiration partitioning and soil-moisture
+  # accounting, both confirmed trainable under the G5 gate on a realistic
+  # seasonal batch.  xaj_tension_water is not registered here because its C
+  # parameter has zero gradient under G5 (module-level issue).
+  - implementation_id: evapotranspiration_gr4j_production
+    action_family: strengthen_evapotranspiration_representation
+    module_id: cm.gr4j_production.reference
+    module_type: conceptual
+    coupling_strategies: [parallel_fusion, serial_cascade]
+
+  - implementation_id: evapotranspiration_hbv
+    action_family: strengthen_evapotranspiration_representation
+    module_id: cm.hbv.reference
+    module_type: conceptual
+    coupling_strategies: [parallel_fusion, serial_cascade]

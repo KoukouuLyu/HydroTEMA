@@ -1,0 +1,15 @@
+module_id: cpl.differentiable_embedding
+spec_type: structural_hybrid_coupling
+coupling_strategy: differentiable_embedding
+required_inputs:
+  - sequence_features
+  - conceptual_state
+required_outputs:
+  - y_hat
+  - conceptual_state
+  - base_flow
+  - conceptual_prediction
+notes:
+  - Consume the selected conceptual branch output `conceptual_state`.
+  - Fuse conceptual state embeddings with data-driven sequence features before the NH output head.
+  - Preserve NH forward-output conventions and keep conceptual auxiliary outputs visible.

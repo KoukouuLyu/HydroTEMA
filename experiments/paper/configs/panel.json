@@ -1,0 +1,1588 @@
+{
+  "study_id": "has_100basin_panel_v1",
+  "source_basins": [
+    "camels_01484100",
+    "camels_01658500",
+    "camels_03238500",
+    "camels_03346000",
+    "camels_03364500",
+    "camels_03368000",
+    "camels_12040500",
+    "camels_01638480",
+    "camels_01669000",
+    "camels_03159540",
+    "camels_03161000",
+    "camels_14306500",
+    "camels_02361000",
+    "camels_03460000",
+    "camels_03504000",
+    "camels_11481200",
+    "camels_02415000",
+    "camels_03213700",
+    "camels_03300400",
+    "camels_07060710",
+    "camels_02081500",
+    "camels_02118500",
+    "camels_02013000",
+    "camels_07340300",
+    "camels_02372250",
+    "camels_01568000",
+    "camels_10336645",
+    "camels_12041200",
+    "camels_14139800",
+    "camels_03050000",
+    "camels_12411000",
+    "camels_03187500",
+    "camels_05414000",
+    "camels_01423000",
+    "camels_01139000",
+    "camels_03049800",
+    "camels_12115000",
+    "camels_01187300",
+    "camels_14138800",
+    "camels_01594950",
+    "camels_14216500",
+    "camels_02011460",
+    "camels_01047000",
+    "camels_04224775",
+    "camels_03015500",
+    "camels_01333000",
+    "camels_01634500",
+    "camels_02015700",
+    "camels_01055000",
+    "camels_01605500",
+    "camels_02102908",
+    "camels_05585000",
+    "camels_06879650",
+    "camels_08190500",
+    "camels_09497800",
+    "camels_10258000",
+    "camels_10258500",
+    "camels_10259000",
+    "camels_11098000",
+    "camels_11143000",
+    "camels_11180960",
+    "camels_05525500",
+    "camels_07315700",
+    "camels_08175000",
+    "camels_08190000",
+    "camels_02245500",
+    "camels_02059500",
+    "camels_05592575",
+    "camels_08178880",
+    "camels_02342933",
+    "camels_02296500",
+    "camels_08155200",
+    "camels_06814000",
+    "camels_07315200",
+    "camels_05507600",
+    "camels_06339100",
+    "camels_09065500",
+    "camels_09378630",
+    "camels_10172700",
+    "camels_11230500",
+    "camels_11264500",
+    "camels_11266500",
+    "camels_13011900",
+    "camels_13018300",
+    "camels_13235000",
+    "camels_06468250",
+    "camels_04024430",
+    "camels_09107000",
+    "camels_06452000",
+    "camels_11237500",
+    "camels_14096850",
+    "camels_04185000",
+    "camels_08271000",
+    "camels_05120500",
+    "camels_09404450",
+    "camels_06903400",
+    "camels_10396000",
+    "camels_06332515",
+    "camels_05454000",
+    "camels_06188000"
+  ],
+  "target_basins": [
+    "camels_02143000",
+    "camels_03285000",
+    "camels_02053200",
+    "camels_07056000",
+    "camels_03450000",
+    "camels_01491000",
+    "camels_02479155",
+    "camels_02384540",
+    "camels_01639500",
+    "camels_07195800",
+    "camels_11476600",
+    "camels_02479300",
+    "camels_01580000",
+    "camels_01669520",
+    "camels_02143040",
+    "camels_14325000",
+    "camels_03498500",
+    "camels_07196900",
+    "camels_06921200",
+    "camels_07362587",
+    "camels_14301000",
+    "camels_08025500",
+    "camels_02464146",
+    "camels_08013000",
+    "camels_03366500",
+    "camels_01022500",
+    "camels_01552000",
+    "camels_04296000",
+    "camels_12143600",
+    "camels_01195100",
+    "camels_11478500",
+    "camels_04213000",
+    "camels_04122500",
+    "camels_01414500",
+    "camels_01434025",
+    "camels_01123000",
+    "camels_02016000",
+    "camels_01052500",
+    "camels_13240000",
+    "camels_04216418",
+    "camels_01134500",
+    "camels_12447390",
+    "camels_14158500",
+    "camels_04127918",
+    "camels_01613050",
+    "camels_01439500",
+    "camels_13340000",
+    "camels_12056500",
+    "camels_14138870",
+    "camels_01118300",
+    "camels_08202700",
+    "camels_07376000",
+    "camels_08195000",
+    "camels_07299670",
+    "camels_11141280",
+    "camels_02198100",
+    "camels_08082700",
+    "camels_02231342",
+    "camels_02193340",
+    "camels_08079600",
+    "camels_02128000",
+    "camels_05508805",
+    "camels_08164300",
+    "camels_06876700",
+    "camels_05595730",
+    "camels_02299950",
+    "camels_08150800",
+    "camels_02298123",
+    "camels_09510200",
+    "camels_06878000",
+    "camels_02070000",
+    "camels_06889200",
+    "camels_02298608",
+    "camels_07301410",
+    "camels_11151300",
+    "camels_06339500",
+    "camels_04196800",
+    "camels_06350000",
+    "camels_11383500",
+    "camels_09386900",
+    "camels_10348850",
+    "camels_06479438",
+    "camels_09430600",
+    "camels_06037500",
+    "camels_08377900",
+    "camels_06447000",
+    "camels_06221400",
+    "camels_04074950",
+    "camels_06352000",
+    "camels_10023000",
+    "camels_06224000",
+    "camels_06784000",
+    "camels_05087500",
+    "camels_01632900",
+    "camels_14020000",
+    "camels_06043500",
+    "camels_10242000",
+    "camels_13083000",
+    "camels_09505350",
+    "camels_13338500"
+  ],
+  "mechanism_target_basins": [
+    "camels_07362587",
+    "camels_03366500",
+    "camels_14325000",
+    "camels_06921200",
+    "camels_01491000",
+    "camels_14138870",
+    "camels_01414500",
+    "camels_01552000",
+    "camels_14158500",
+    "camels_11478500",
+    "camels_02298123",
+    "camels_09510200",
+    "camels_08150800",
+    "camels_05508805",
+    "camels_07299670",
+    "camels_10348850",
+    "camels_10242000",
+    "camels_10023000",
+    "camels_09386900",
+    "camels_04074950"
+  ],
+  "strata": [
+    "lower_aridity__lower_snow",
+    "lower_aridity__higher_snow",
+    "higher_aridity__lower_snow",
+    "higher_aridity__higher_snow"
+  ],
+  "experience_levels": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+  ],
+  "nested_source_sets": {
+    "order_1": {
+      "0": [],
+      "20": [
+        "camels_07340300",
+        "camels_03368000",
+        "camels_02118500",
+        "camels_03161000",
+        "camels_03346000",
+        "camels_01605500",
+        "camels_12115000",
+        "camels_04224775",
+        "camels_01634500",
+        "camels_01139000",
+        "camels_02245500",
+        "camels_05585000",
+        "camels_08190500",
+        "camels_07315700",
+        "camels_08178880",
+        "camels_09107000",
+        "camels_13235000",
+        "camels_09065500",
+        "camels_11266500",
+        "camels_06452000"
+      ],
+      "40": [
+        "camels_07340300",
+        "camels_03368000",
+        "camels_02118500",
+        "camels_03161000",
+        "camels_03346000",
+        "camels_03213700",
+        "camels_07060710",
+        "camels_11481200",
+        "camels_03504000",
+        "camels_03364500",
+        "camels_01605500",
+        "camels_12115000",
+        "camels_04224775",
+        "camels_01634500",
+        "camels_01139000",
+        "camels_14216500",
+        "camels_12041200",
+        "camels_01333000",
+        "camels_02015700",
+        "camels_05414000",
+        "camels_02245500",
+        "camels_05585000",
+        "camels_08190500",
+        "camels_07315700",
+        "camels_08178880",
+        "camels_08190000",
+        "camels_10259000",
+        "camels_08155200",
+        "camels_02342933",
+        "camels_09497800",
+        "camels_09107000",
+        "camels_13235000",
+        "camels_09065500",
+        "camels_11266500",
+        "camels_06452000",
+        "camels_06332515",
+        "camels_11237500",
+        "camels_06903400",
+        "camels_06468250",
+        "camels_13011900"
+      ],
+      "60": [
+        "camels_07340300",
+        "camels_03368000",
+        "camels_02118500",
+        "camels_03161000",
+        "camels_03346000",
+        "camels_03213700",
+        "camels_07060710",
+        "camels_11481200",
+        "camels_03504000",
+        "camels_03364500",
+        "camels_03300400",
+        "camels_02372250",
+        "camels_01484100",
+        "camels_02415000",
+        "camels_02361000",
+        "camels_01605500",
+        "camels_12115000",
+        "camels_04224775",
+        "camels_01634500",
+        "camels_01139000",
+        "camels_14216500",
+        "camels_12041200",
+        "camels_01333000",
+        "camels_02015700",
+        "camels_05414000",
+        "camels_14138800",
+        "camels_14139800",
+        "camels_03015500",
+        "camels_12411000",
+        "camels_01594950",
+        "camels_02245500",
+        "camels_05585000",
+        "camels_08190500",
+        "camels_07315700",
+        "camels_08178880",
+        "camels_08190000",
+        "camels_10259000",
+        "camels_08155200",
+        "camels_02342933",
+        "camels_09497800",
+        "camels_02059500",
+        "camels_05507600",
+        "camels_05592575",
+        "camels_02102908",
+        "camels_05525500",
+        "camels_09107000",
+        "camels_13235000",
+        "camels_09065500",
+        "camels_11266500",
+        "camels_06452000",
+        "camels_06332515",
+        "camels_11237500",
+        "camels_06903400",
+        "camels_06468250",
+        "camels_13011900",
+        "camels_05120500",
+        "camels_11264500",
+        "camels_09378630",
+        "camels_09404450",
+        "camels_10396000"
+      ],
+      "80": [
+        "camels_07340300",
+        "camels_03368000",
+        "camels_02118500",
+        "camels_03161000",
+        "camels_03346000",
+        "camels_03213700",
+        "camels_07060710",
+        "camels_11481200",
+        "camels_03504000",
+        "camels_03364500",
+        "camels_03300400",
+        "camels_02372250",
+        "camels_01484100",
+        "camels_02415000",
+        "camels_02361000",
+        "camels_14306500",
+        "camels_02081500",
+        "camels_03159540",
+        "camels_03460000",
+        "camels_12040500",
+        "camels_01605500",
+        "camels_12115000",
+        "camels_04224775",
+        "camels_01634500",
+        "camels_01139000",
+        "camels_14216500",
+        "camels_12041200",
+        "camels_01333000",
+        "camels_02015700",
+        "camels_05414000",
+        "camels_14138800",
+        "camels_14139800",
+        "camels_03015500",
+        "camels_12411000",
+        "camels_01594950",
+        "camels_10336645",
+        "camels_01055000",
+        "camels_03049800",
+        "camels_01568000",
+        "camels_01423000",
+        "camels_02245500",
+        "camels_05585000",
+        "camels_08190500",
+        "camels_07315700",
+        "camels_08178880",
+        "camels_08190000",
+        "camels_10259000",
+        "camels_08155200",
+        "camels_02342933",
+        "camels_09497800",
+        "camels_02059500",
+        "camels_05507600",
+        "camels_05592575",
+        "camels_02102908",
+        "camels_05525500",
+        "camels_08175000",
+        "camels_11143000",
+        "camels_02296500",
+        "camels_10258500",
+        "camels_06814000",
+        "camels_09107000",
+        "camels_13235000",
+        "camels_09065500",
+        "camels_11266500",
+        "camels_06452000",
+        "camels_06332515",
+        "camels_11237500",
+        "camels_06903400",
+        "camels_06468250",
+        "camels_13011900",
+        "camels_05120500",
+        "camels_11264500",
+        "camels_09378630",
+        "camels_09404450",
+        "camels_10396000",
+        "camels_06188000",
+        "camels_06339100",
+        "camels_05454000",
+        "camels_10172700",
+        "camels_04024430"
+      ],
+      "100": [
+        "camels_07340300",
+        "camels_03368000",
+        "camels_02118500",
+        "camels_03161000",
+        "camels_03346000",
+        "camels_03213700",
+        "camels_07060710",
+        "camels_11481200",
+        "camels_03504000",
+        "camels_03364500",
+        "camels_03300400",
+        "camels_02372250",
+        "camels_01484100",
+        "camels_02415000",
+        "camels_02361000",
+        "camels_14306500",
+        "camels_02081500",
+        "camels_03159540",
+        "camels_03460000",
+        "camels_12040500",
+        "camels_01669000",
+        "camels_01658500",
+        "camels_03238500",
+        "camels_02013000",
+        "camels_01638480",
+        "camels_01605500",
+        "camels_12115000",
+        "camels_04224775",
+        "camels_01634500",
+        "camels_01139000",
+        "camels_14216500",
+        "camels_12041200",
+        "camels_01333000",
+        "camels_02015700",
+        "camels_05414000",
+        "camels_14138800",
+        "camels_14139800",
+        "camels_03015500",
+        "camels_12411000",
+        "camels_01594950",
+        "camels_10336645",
+        "camels_01055000",
+        "camels_03049800",
+        "camels_01568000",
+        "camels_01423000",
+        "camels_03187500",
+        "camels_02011460",
+        "camels_01047000",
+        "camels_01187300",
+        "camels_03050000",
+        "camels_02245500",
+        "camels_05585000",
+        "camels_08190500",
+        "camels_07315700",
+        "camels_08178880",
+        "camels_08190000",
+        "camels_10259000",
+        "camels_08155200",
+        "camels_02342933",
+        "camels_09497800",
+        "camels_02059500",
+        "camels_05507600",
+        "camels_05592575",
+        "camels_02102908",
+        "camels_05525500",
+        "camels_08175000",
+        "camels_11143000",
+        "camels_02296500",
+        "camels_10258500",
+        "camels_06814000",
+        "camels_11098000",
+        "camels_06879650",
+        "camels_11180960",
+        "camels_10258000",
+        "camels_07315200",
+        "camels_09107000",
+        "camels_13235000",
+        "camels_09065500",
+        "camels_11266500",
+        "camels_06452000",
+        "camels_06332515",
+        "camels_11237500",
+        "camels_06903400",
+        "camels_06468250",
+        "camels_13011900",
+        "camels_05120500",
+        "camels_11264500",
+        "camels_09378630",
+        "camels_09404450",
+        "camels_10396000",
+        "camels_06188000",
+        "camels_06339100",
+        "camels_05454000",
+        "camels_10172700",
+        "camels_04024430",
+        "camels_13018300",
+        "camels_04185000",
+        "camels_11230500",
+        "camels_14096850",
+        "camels_08271000"
+      ]
+    }
+  },
+  "execution_design": {
+    "revision": 3,
+    "source_order_count": 1,
+    "active_source_orders": [
+      "order_1"
+    ],
+    "flow_seeds": [
+      91611
+    ],
+    "runs_per_setting": 1,
+    "second_run_scheduled": false,
+    "scope": "Single pre-registered study run; no outcome-based selective reruns.",
+    "experience_workflows": 120,
+    "experience_reused_main_workflows": 20,
+    "experience_incremental_workflows": 100
+  },
+  "thresholds": {
+    "population": "669 CAMELS-US basins passing the initial data completeness screen",
+    "aridity_median": 0.857180771220159,
+    "frac_snow_median": 0.0979143372407574,
+    "boundary": "lower <= threshold; higher > threshold",
+    "source": "Native CAMELS v2.0 camels_clim.txt, public long-term climate attributes",
+    "long_term_climate_context": true,
+    "target_discharge_attributes_used": false
+  },
+  "selection_key": "HAS-100basin-panel-20261027-v1",
+  "ordering_algorithm": "ascending SHA256(key|purpose|basin_id); no outcome-based retries",
+  "sampling_design": "Four climate strata; 25 source and 25 target basins per stratum. Targets sampled from eligible basins without recorded prior use. Retain 32 existing source identities and fill remaining source quotas independently from other basins without recorded prior use.",
+  "records": [
+    {
+      "basin_id": "camels_01484100",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01658500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03238500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03346000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03364500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03368000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_12040500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01638480",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01669000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03159540",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03161000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_14306500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02361000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03460000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03504000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11481200",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02415000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03213700",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03300400",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_07060710",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02081500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02118500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02013000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_07340300",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02372250",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01568000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_10336645",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_12041200",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_14139800",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03050000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_12411000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03187500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05414000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01423000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01139000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03049800",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_12115000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01187300",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_14138800",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01594950",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_14216500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02011460",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01047000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_04224775",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_03015500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01333000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01634500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02015700",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01055000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_01605500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02102908",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05585000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06879650",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_08190500",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_09497800",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_10258000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_10258500",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_10259000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11098000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11143000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11180960",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05525500",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_07315700",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_08175000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_08190000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02245500",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02059500",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05592575",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_08178880",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02342933",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02296500",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_08155200",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06814000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_07315200",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05507600",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06339100",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_09065500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_09378630",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_10172700",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11230500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11264500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11266500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_13011900",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_13018300",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_13235000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06468250",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_04024430",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_09107000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06452000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_11237500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_14096850",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_04185000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_08271000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05120500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_09404450",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06903400",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_10396000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06332515",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_05454000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_06188000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "source"
+    },
+    {
+      "basin_id": "camels_02143000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_03285000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02053200",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07056000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_03450000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01491000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02479155",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02384540",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01639500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07195800",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_11476600",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02479300",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01580000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01669520",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02143040",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_14325000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_03498500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07196900",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06921200",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07362587",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_14301000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08025500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02464146",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08013000",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_03366500",
+      "stratum": "lower_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01022500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01552000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04296000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_12143600",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01195100",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_11478500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04213000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04122500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01414500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01434025",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01123000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02016000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01052500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_13240000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04216418",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01134500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_12447390",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_14158500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04127918",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01613050",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01439500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_13340000",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_12056500",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_14138870",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01118300",
+      "stratum": "lower_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08202700",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07376000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08195000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07299670",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_11141280",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02198100",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08082700",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02231342",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02193340",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08079600",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02128000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_05508805",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08164300",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06876700",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_05595730",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02299950",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08150800",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02298123",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_09510200",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06878000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02070000",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06889200",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_02298608",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_07301410",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_11151300",
+      "stratum": "higher_aridity__lower_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06339500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04196800",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06350000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_11383500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_09386900",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_10348850",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06479438",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_09430600",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06037500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_08377900",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06447000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06221400",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_04074950",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06352000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_10023000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06224000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06784000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_05087500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_01632900",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_14020000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_06043500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_10242000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_13083000",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_09505350",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    },
+    {
+      "basin_id": "camels_13338500",
+      "stratum": "higher_aridity__higher_snow",
+      "role": "target"
+    }
+  ]
+}

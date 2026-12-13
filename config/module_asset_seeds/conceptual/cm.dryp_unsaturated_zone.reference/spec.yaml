@@ -1,0 +1,14 @@
+module_id: cm.dryp_unsaturated_zone.reference
+spec_type: process_component
+source_equations: [DRYP_2021_eq_21]
+fidelity_scope: clean_room_lumped_daily_unsaturated_zone_derivation
+time_scale: daily
+units:
+  storage_and_fluxes: mm
+parameters:
+  field_capacity_mm: [20.0, 700.0]
+  total_capacity_mm: [30.0, 1000.0]
+  evapotranspiration_shape: [0.5, 3.0]
+notes:
+  - Uses the DRYP daily-step assumption that storage above field capacity becomes recharge.
+  - Not a full DRYP reproduction.

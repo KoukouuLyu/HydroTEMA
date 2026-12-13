@@ -1,0 +1,18 @@
+module_id: cm.xaj_tension_water.reference
+spec_type: process_component
+shared_process_core: hydroautoscientist.experimentation.mechanism_processes.xaj_tension_water_step
+fidelity_scope: xaj_three_layer_evapotranspiration_and_saturation_excess_runoff
+time_scale: daily
+units:
+  storage_and_fluxes: mm
+  outflow_coefficients: per_day
+parameters:
+  Kc: [0.5, 1.5]
+  WUM_mm: [5.0, 30.0]
+  WLM_mm: [60.0, 120.0]
+  WDM_ratio: [0.05, 0.35]
+  B: [0.1, 1.0]
+  C: [0.05, 0.25]
+notes:
+  - Output is generated runoff before XAJ source separation and routing.
+  - Must not be described as a complete XAJ model.

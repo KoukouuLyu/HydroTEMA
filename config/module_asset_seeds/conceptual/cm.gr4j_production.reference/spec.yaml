@@ -1,0 +1,12 @@
+module_id: cm.gr4j_production.reference
+spec_type: process_component
+shared_process_core: hydroautoscientist.experimentation.mechanism_processes.gr4j_production_step
+fidelity_scope: standard_gr4j_production_store_without_routing
+time_scale: daily
+units:
+  storage_and_fluxes: mm
+parameters:
+  production_capacity_mm: [1.0, 2000.0]
+notes:
+  - Output is water supplied to routing, not final catchment discharge.
+  - Must not be described as a complete GR4J model.

@@ -1,0 +1,15 @@
+module_id: cpl.dynamic_parameterization
+spec_type: internal_coupling
+coupling_strategy: dynamic_parameterization
+coupling_level: parameter
+coupling_object: conceptual_parameters
+implementation_owner: hydroautoscientist
+required_inputs:
+  - data_driven_sequence_features
+  - conceptual_physical_inputs
+required_outputs:
+  - y_hat
+  - conceptual_parameters
+notes:
+  - Maps any registered data-driven branch to a conceptual branch implementing the local dynamic-parameter protocol.
+  - Parameter ranges and decoding remain owned by each conceptual module.

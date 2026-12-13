@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "memory_binding_ready",
+  "training_started": false,
+  "path_base": "binding_file_parent",
+  "protocol": {
+    "historical_memory_mode": "advisory",
+    "memory_scope": "frozen_vector",
+    "history_snapshot_id": "hydromem_sources_fadeef065bf72f4cd9290d1e",
+    "memory_snapshot_path": "snapshot.manifest.json",
+    "intervention_snapshot_id": "",
+    "intervention_snapshot_path": "",
+    "memory_applicability": {},
+    "memory_top_k": 20,
+    "memory_max_per_basin": 4,
+    "memory_source_selection": {
+      "schema_version": 1,
+      "selection_id": "order_1_sources_020",
+      "source_basin_ids": [
+        "camels_01139000",
+        "camels_01605500",
+        "camels_01634500",
+        "camels_02118500",
+        "camels_02245500",
+        "camels_03161000",
+        "camels_03346000",
+        "camels_03368000",
+        "camels_04224775",
+        "camels_05585000",
+        "camels_06452000",
+        "camels_07315700",
+        "camels_07340300",
+        "camels_08178880",
+        "camels_08190500",
+        "camels_09065500",
+        "camels_09107000",
+        "camels_11266500",
+        "camels_12115000",
+        "camels_13235000"
+      ],
+      "source_count": 20,
+      "source_list_sha256": "e0ac1a5b0b242b16f54ddbe70e217e4a2d8bc5927d09065e19dd966b24ac1093",
+      "master_snapshot_id": "has100_reconciled_v11_chain_v2_268e0f8e883b3efa",
+      "master_snapshot_sha256": "f09076d0a45a5ba55d307ff275e2dd42b93a012f096e4a25aa9ab6496bd95d4f",
+      "master_manifest_sha256": "18b06f315ebf732016d42452521784316c922bb3b43994d78f4345c3bbc27e66",
+      "subset_snapshot_id": "hydromem_sources_fadeef065bf72f4cd9290d1e"
+    }
+  }
+}

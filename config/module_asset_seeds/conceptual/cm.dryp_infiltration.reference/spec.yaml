@@ -1,0 +1,15 @@
+module_id: cm.dryp_infiltration.reference
+spec_type: process_component
+source_equations: [DRYP_2021_eq_9, DRYP_2021_eq_10, DRYP_2021_eq_11]
+fidelity_scope: clean_room_lumped_daily_multi_scale_schaake_derivation
+time_scale: daily
+units:
+  water_and_storage: mm
+  flux: mm/day
+parameters:
+  soil_capacity_mm: [10.0, 1000.0]
+  saturated_conductivity_ratio: [0.05, 20.0]
+  reference_kdt_per_day: [0.05, 5.0]
+notes:
+  - Not a full DRYP reproduction.
+  - Daily aggregation cannot resolve short rainfall-intensity pulses.

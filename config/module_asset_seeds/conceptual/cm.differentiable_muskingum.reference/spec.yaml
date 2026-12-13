@@ -1,0 +1,27 @@
+module_id: cm.differentiable_muskingum.reference
+module_type: conceptual
+entrypoint: differentiable_muskingum_conceptual_branch
+mechanisms:
+  - muskingum_cunge_channel_routing
+  - storage_delay_routing
+  - cunge_slope_conditioned_celerity
+state_variables:
+  - reach_inflow
+  - reach_outflow
+  - reach_storage
+references:
+  - docs/references/routing_modules.md
+outputs:
+  - conceptual_state
+  - base_flow
+  - conceptual_prediction
+time_scale: daily
+units:
+  inflow_outflow: mm/day
+  storage: mm
+  travel_time: day
+parameters:
+  travel_time_K_days: [0.1, 60.0]
+  weighting_X: [0.0, 0.5]
+fixed_assumptions:
+  explicit_precipitation_fallback_runoff_fraction: 0.25

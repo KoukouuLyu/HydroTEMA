@@ -1,0 +1,136 @@
+{
+  "revision": "v11",
+  "formal_training_enabled": false,
+  "settings": {
+    "sequence_lengths": [
+      90,
+      180,
+      365
+    ],
+    "available_preperiod_days": 365,
+    "candidate_max_epochs": 135,
+    "ordinary_early_stopping": {
+      "minimum_epochs": 20,
+      "patience_validation_checks": 10,
+      "minimum_NSE_improvement": 0.001,
+      "validate_every_epochs": 1
+    },
+    "HAS_stage_epoch_totals": [
+      5,
+      15,
+      45,
+      135
+    ],
+    "BOHB_stage_epoch_totals": [
+      5,
+      15,
+      45,
+      135
+    ],
+    "BOHB_reduction_factor": 3,
+    "optimizer": "Adam",
+    "learning_rate": {
+      "distribution": "log_uniform",
+      "minimum": 0.0001,
+      "maximum": 0.003
+    },
+    "hidden_sizes": [
+      32,
+      64,
+      128
+    ],
+    "batch_sizes": [
+      64,
+      128,
+      256
+    ],
+    "output_dropouts": [
+      0.0,
+      0.2,
+      0.4
+    ],
+    "gradient_clip": 1.0,
+    "base_loss": "MSE_on_training_period_standardized_runoff",
+    "target_scaler": {
+      "fit_period": "training_only",
+      "ddof": 0,
+      "minimum_standard_deviation": 1e-06,
+      "constant_target_action": "data_ineligible"
+    },
+    "graph_limits": {
+      "neural_backbones": 1,
+      "process_nodes": 3,
+      "constraint_nodes": 2
+    },
+    "neural_backbones": [
+      "lstm",
+      "gru"
+    ],
+    "physics_weight_options": [
+      {
+        "mode": "fixed",
+        "weight": 0.01
+      },
+      {
+        "mode": "fixed",
+        "weight": 0.1
+      },
+      {
+        "mode": "fixed",
+        "weight": 1.0
+      },
+      {
+        "mode": "adaptive",
+        "initial_weight": 0.1,
+        "min_weight": 0.001,
+        "max_weight": 1.0
+      }
+    ],
+    "minimum_train_and_validation_Q_fraction": 0.95,
+    "missing_forcing_action": "reject_basin_for_review_no_interpolation_or_formula_fallback",
+    "missing_Q_action": "mask_same_dates_for_all_methods_no_interpolation",
+    "best_checkpoint_tie_rule": "largest_full_validation_NSE_then_lower_cumulative_compute_then_lexical_candidate_id",
+    "llm_timeout_seconds": 1800,
+    "llm_retry_wait_seconds": [
+      5,
+      15
+    ],
+    "llm_concurrent_requests_initial": 32,
+    "exclusive_GPU_per_task": false,
+    "source_budget_seconds": 7200,
+    "target_budget_seconds": 7200,
+    "gpu_device": "NVIDIA RTX 4090",
+    "actual_GPU_count": null,
+    "raw_weather_anomalies": {
+      "confirmed_on": "2026-10-28",
+      "temperature_inversions": "preserve_raw_values_and_flag_dates_no_swap",
+      "zero_vapor_pressure": "preserve_raw_values_and_flag_dates_PT_directly_without_dewpoint_conversion",
+      "negative_vapor_pressure": "reject"
+    },
+    "state_initialization": {
+      "confirmed_on": "2026-10-28",
+      "mechanism": "existing_per_window_initialization",
+      "state_accumulation": "within_90_180_365_day_input_window",
+      "supervised_loss": "last_day_only",
+      "continuous_365_day_spinup": false
+    },
+    "intermediate_result_seconds": [
+      3600
+    ],
+    "workers_per_GPU": 8,
+    "compute_time_accounting": "shared_GPU_process_active_train_validate_seconds_not_exclusive_GPU_hours",
+    "planned_GPU_count": 8,
+    "planned_server_count": 1,
+    "planned_GPU_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "workers_per_GPU_meaning": "upper_bound_only; actual 4090 worker count requires future hardware binding"
+  }
+}

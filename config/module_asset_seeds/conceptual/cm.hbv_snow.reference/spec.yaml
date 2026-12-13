@@ -1,0 +1,14 @@
+module_id: cm.hbv_snow.reference
+spec_type: process_component
+shared_process_core: hydroautoscientist.experimentation.mechanism_processes.hbv_snow_step
+fidelity_scope: hbv_threshold_phase_partition_and_degree_day_melt
+time_scale: daily
+units:
+  water: mm
+  temperature: degC
+parameters:
+  threshold_temperature_degC: [-3.0, 3.0]
+  degree_day_factor_mm_per_degC_day: [0.1, 8.0]
+notes:
+  - Produces liquid input for a downstream soil or runoff-generation process.
+  - Does not represent groundwater or final catchment discharge.
